@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoloClass</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="man-hinh"></canvas>
+
+  <div id="hud">
+    <div id="thong-tin" class="khung">
+      <div class="logo">HoloClass · Nhóm 3</div>
+      <h1 id="ten-vat"></h1>
+      <p id="mo-ta"></p>
+      <p id="chu-thich"></p>
+      <div id="cham"></div>
+    </div>
+
+    <div id="trang-thai" class="khung">
+      <div id="nhan-cu-chi">Chưa thấy tay</div>
+      <div class="thanh"><div id="thanh-tach"></div></div>
+      <div class="nho"><span id="che-do">4 góc nhìn</span> · mức tách</div>
+    </div>
+
+    <div id="huong-dan" class="khung">
+      <div class="tieu-de">Cử chỉ</div>
+      <div>🤏 Chụm ngón cái + trỏ, kéo → <b>xoay</b></div>
+      <div>✋ Vẫy nhanh trái / phải → <b>đổi vật thể</b></div>
+      <div>🙌 Hai tay mở kéo xa / chụm lại → <b>tách / thu</b></div>
+      <div>🤏🤏 Hai tay cùng chụm kéo xa / lại gần → <b>zoom</b></div>
+      <div>✊ Nắm tay → <b>thu lại</b></div>
+      <div>☝️✌️ Tim: giơ 1–4 ngón (gập ngón cái), giữ yên → <b>bật/tắt lớp</b></div>
+      <div class="tieu-de phim">Phím</div>
+      <div class="nho">← → ↑ ↓ xoay · A/D đổi · W/S tách · Z/X hoặc lăn chuột zoom · R đặt lại<br>Tim: 1–4 bật/tắt lớp · Máy phát: Space dừng/chạy<br>V đổi 1/4 góc · M lật gương · +/− cỡ · [ ] khe · H ẩn chữ · F toàn màn hình</div>
+    </div>
+
+    <div id="khung-camera" class="khung">
+      <div class="khung-video">
+        <video id="video" playsinline muted></video>
+        <canvas id="lop-tay"></canvas>
+      </div>
+      <div id="tt-camera" class="nho">Đang bật camera…</div>
+      <button id="nut-camera" hidden>Bật lại camera</button>
+    </div>
+
+    <div id="thong-bao"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

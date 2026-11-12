@@ -1,0 +1,107 @@
+:root {
+  --chu: #bfe9ff;
+  --nhat: #7fb6d6;
+  --nhan: #4fd8ff;
+  --vien: rgba(110, 200, 255, 0.22);
+  --nen-khung: rgba(8, 24, 40, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000; /* nền đen tuyệt đối: chỗ đen sẽ trong suốt trên tấm nhựa */
+  color: var(--chu);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+#man-hinh {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#hud.an { display: none; }
+
+.khung {
+  position: fixed;
+  background: var(--nen-khung);
+  border: 1px solid var(--vien);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  backdrop-filter: blur(4px);
+}
+
+.nho { font-size: 11.5px; color: var(--nhat); }
+b { color: var(--nhan); font-weight: 600; }
+
+#thong-tin { top: 12px; left: 12px; width: 280px; }
+.logo { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--nhan); }
+#ten-vat { margin: 4px 0 4px; font-size: 20px; font-weight: 650; color: #fff; }
+#mo-ta { margin: 0 0 6px; color: var(--nhat); }
+#chu-thich { margin: 0 0 8px; color: #ffe08a; font-size: 12.5px; }
+#chu-thich:empty { display: none; }
+#cham { display: flex; gap: 6px; }
+#cham span { width: 8px; height: 8px; border-radius: 50%; background: rgba(127, 182, 214, 0.35); }
+#cham span.dang { background: var(--nhan); box-shadow: 0 0 6px var(--nhan); }
+
+#trang-thai { top: 12px; right: 12px; width: 220px; }
+#nhan-cu-chi { font-weight: 600; color: #fff; margin-bottom: 6px; }
+.thanh { height: 6px; border-radius: 3px; background: rgba(127, 182, 214, 0.2); overflow: hidden; margin-bottom: 4px; }
+#thanh-tach { height: 100%; width: 0; background: var(--nhan); box-shadow: 0 0 8px var(--nhan); }
+
+#huong-dan { left: 12px; bottom: 12px; width: 300px; }
+.tieu-de { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nhan); margin-bottom: 2px; }
+.tieu-de.phim { margin-top: 8px; }
+
+#khung-camera { right: 12px; bottom: 12px; width: 232px; padding: 8px; }
+.khung-video { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #050b12; }
+#video, #lop-tay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* soi gương cho dễ điều khiển */
+}
+#tt-camera { margin-top: 6px; }
+#nut-camera {
+  margin-top: 6px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--nhan);
+  background: transparent;
+  color: var(--nhan);
+  cursor: pointer;
+  font: inherit;
+}
+
+#thong-bao {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 10px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(8, 24, 40, 0.8);
+  border: 1px solid var(--nhan);
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+#thong-bao.hien { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  #huong-dan { display: none; }
+  #thong-tin { width: 220px; }
+  #khung-camera { width: 160px; }
+}
