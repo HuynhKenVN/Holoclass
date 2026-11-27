@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HoloClass – Bản thiết kế hộp hologram 4 mặt</title>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Regular.ttf); }
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Mono"; src: url(poster-fonts/IBMPlexMono-Regular.ttf); }
+  :root { --muc: #1d2733; --nhat: #6b7785; --vien: #c9d2dc; --giay: #fbfcfd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1754px; height: 1240px; background: var(--giay); color: var(--muc); font-family: "WS", "Segoe UI", sans-serif; overflow: hidden; }
+  .trang { position: absolute; inset: 22px; border: 2px solid var(--muc); }
+  header { position: absolute; left: 22px; right: 22px; top: 22px; height: 70px; border-bottom: 2px solid var(--muc);
+           display: flex; align-items: center; padding: 0 22px; gap: 26px; }
+  header h1 { font-size: 27px; font-weight: 700; letter-spacing: .3px; }
+  header .phu { font-size: 15px; color: var(--nhat); }
+  header .khoi { margin-left: auto; display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12.5px; }
+  header .khoi b { font-family: "Mono"; font-weight: 400; }
+  .o { position: absolute; border: 1px solid var(--vien); background: #fff; }
+  .o > .tieu-de { position: absolute; z-index: 2; left: 12px; top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+  .o > .tieu-de span { font-weight: 400; color: var(--nhat); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  #o3d { left: 40px; top: 108px; width: 870px; height: 640px; }
+  #canvas3d, #nhan3d { position: absolute; inset: 0; }
+  #oBang { left: 40px; top: 760px; width: 870px; height: 440px; }
+  #oCat { left: 924px; top: 108px; width: 790px; height: 470px; }
+  #oChieu { left: 924px; top: 590px; width: 790px; height: 340px; }
+  #oGhiChu { left: 924px; top: 942px; width: 790px; height: 258px; }
+  svg text { font-family: "WS", "Segoe UI", sans-serif; }
+  table { position: absolute; left: 12px; right: 12px; top: 36px; border-collapse: collapse; font-size: 12.3px; }
+  th { text-align: left; font-size: 11px; color: var(--nhat); text-transform: uppercase; letter-spacing: .5px; font-weight: 400;
+       border-bottom: 1.5px solid var(--muc); padding: 4px 6px; }
+  td { border-bottom: 1px solid #e3e8ee; padding: 4px 6px; vertical-align: top; }
+  td.so { width: 28px; }
+  td.so i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--muc); color: #fff; font-style: normal; font-size: 11px; font-family: "Mono"; }
+  td.kt { font-family: "Mono"; white-space: nowrap; }
+  td.sl { font-family: "Mono"; text-align: center; }
+  .den, .trong { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .den { background: #1b1d22; }
+  .trong { background: #d7eefa; border: 1px solid #6aa9cc; }
+  .ghi { position: absolute; left: 14px; right: 14px; top: 36px; font-size: 12.3px; line-height: 1.45; columns: 2; column-gap: 26px; }
+  .ghi p { break-inside: avoid; margin-bottom: 7px; }
+</style>
+</head>
+<body>
+<div class="trang"></div>
+<header>
+  <h1 id="tieuDe"></h1>
+  <div class="phu" id="phuDe"></div>
+  <div class="khoi">
+    <span>Nhóm</span><b>APEX · Nhóm 03</b>
+    <span>Đơn vị</span><b>mm</b>
+    <span>Bản / ngày</span><b id="banSo"></b>
+  </div>
+</header>
+<div class="o" id="o3d">
+  <div class="tieu-de">Hình phối cảnh <span>mặt trong suốt vẽ mờ để thấy bên trong</span></div>
+  <canvas id="canvas3d"></canvas>
+  <svg id="nhan3d"></svg>
+</div>
+<div class="o" id="oCat">
+  <div class="tieu-de">Mặt cắt dọc giữa <span>tia sáng tới người xem phía trước (3 phía còn lại giống hệt)</span></div>
+  <svg id="svgCat" width="790" height="470"></svg>
+</div>
+<div class="o" id="oChieu">
+  <div class="tieu-de">Hình chiếu đứng và hình chiếu bằng</div>
+  <svg id="svgChieu" width="790" height="340"></svg>
+</div>
+<div class="o" id="oBang">
+  <div class="tieu-de">Bảng vật liệu cần cắt <span>mica 3 mm trừ khi ghi khác; cắt laser ở tiệm quảng cáo</span></div>
+  <table id="bang"></table>
+</div>
+<div class="o" id="oGhiChu">
+  <div class="tieu-de">Ghi chú lắp ráp và vận hành</div>
+  <div class="ghi" id="ghiChu"></div>
+</div>
+<script type="module" src="thiet-ke-4-mat.js"></script>
+</body>
+</html>

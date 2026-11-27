@@ -185,10 +185,12 @@ function veTay(ctx, cv, video, dsTay) {
 
 // xuLy: { xoay(dx, dy), vuot('trai'|'phai'), doiTach(delta), thuPhong(heSo), thuLai(),
 //         coLop() → vật thể hiện tại có lớp không, chonLop(so), nhan(chuoi, soTay) }
-export async function batDauCuChi({ video, lopTay, xuLy, baoTrangThai }) {
+// camera: 'user' (camera trước) hoặc 'environment' (camera sau, dùng trên điện thoại)
+// Trả về { dung() } để tắt camera và dừng nhận diện.
+export async function batDauCuChi({ video, lopTay, xuLy, baoTrangThai, camera = 'user', rong = 640, cao = 480 }) {
   baoTrangThai('Đang xin quyền camera…');
   const stream = await navigator.mediaDevices.getUserMedia({
-    video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+    video: { width: { ideal: rong }, height: { ideal: cao }, facingMode: camera },
     audio: false,
   });
   video.srcObject = stream;
@@ -216,8 +218,10 @@ export async function batDauCuChi({ video, lopTay, xuLy, baoTrangThai }) {
   const ctx = lopTay.getContext('2d');
   const st = { dangChum: false, diemChumTruoc: null, lichSu: [], lanVuotCuoi: 0, nhaHaiTay: 0, namTu: null, daThu: false };
   let tgTruoc = -1;
+  let dangChay = true;
 
   function vong() {
+    if (!dangChay) return;
     requestAnimationFrame(vong);
     if (video.readyState < 2 || video.currentTime === tgTruoc) return;
     tgTruoc = video.currentTime;
@@ -228,4 +232,14 @@ export async function batDauCuChi({ video, lopTay, xuLy, baoTrangThai }) {
     xuLyKetQua(tay, now, st, xuLy);
   }
   vong();
+
+  return {
+    dung() {
+      dangChay = false;
+      stream.getTracks().forEach((t) => t.stop());
+      video.srcObject = null;
+      nhanDien.close();
+      ctx.clearRect(0, 0, lopTay.width, lopTay.height);
+    },
+  };
 }

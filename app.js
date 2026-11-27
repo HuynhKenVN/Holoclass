@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { taoDanhSachVatThe, latNhan } from './vat-the.js';
 import { batDauCuChi } from './cu-chi.js';
+import { moCongNhan } from './ket-noi.js';
 
 const $ = (id) => document.getElementById(id);
 const kep = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -35,23 +36,6 @@ scene.add(guong);
 const giaDo = new THREE.Group(); // nhận góc xoay từ người dùng
 guong.add(giaDo);
 
-// Bụi sáng trôi quanh vật thể cho cảm giác hologram
-{
-  const SO = 260;
-  const p = new Float32Array(SO * 3);
-  for (let i = 0; i < SO; i++) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(2.4 + Math.random() * 1.2);
-    p.set([v.x, v.y, v.z], i * 3);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  const bui = new THREE.Points(
-    g,
-    new THREE.PointsMaterial({ color: 0x66ccff, size: 0.03, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })
-  );
-  bui.name = 'bui';
-  guong.add(bui);
-}
 
 const dsVat = taoDanhSachVatThe();
 for (const v of dsVat) {
@@ -71,23 +55,14 @@ const S = {
   tach: 0, // mức tách mục tiêu (0..1)
   zoom: 1,
   curZoom: 1,
-  cheDo4: true,
-  latGuong: true,
-  kichThuoc: 0.36, // cỡ mỗi ô so với cạnh ngắn màn hình
-  khe: 0.12, // khoảng từ tâm tới mép trong của ô
+  latMotGoc: false, // lật gương trái–phải (bật khi ảnh trong tấm hắt bị ngược)
+  xoay180: false, // xoay ảnh 180° (khi iPad úp ngược chiều)
   lanCuoiTuongTac: -1e9,
 };
 
-// Bốn góc nhìn cho kim tự tháp 4 mặt. Ô dưới = mặt trước, ô phải = mặt phải...
-// roll xoay ảnh để "phía trên" của vật hướng ra mép màn hình.
+// Góc nhìn duy nhất (hộp Pepper's Ghost một mặt), nhìn hơi từ trên xuống
 const CAO = 0.35;
-const GOC = [
-  { vung: 'duoi', huong: new THREE.Vector3(0, CAO, 1).normalize(), roll: Math.PI, latGuong: [-1, 1, 1] },
-  { vung: 'phai', huong: new THREE.Vector3(1, CAO, 0).normalize(), roll: Math.PI / 2, latGuong: [1, 1, -1] },
-  { vung: 'tren', huong: new THREE.Vector3(0, CAO, -1).normalize(), roll: 0, latGuong: [-1, 1, 1] },
-  { vung: 'trai', huong: new THREE.Vector3(-1, CAO, 0).normalize(), roll: -Math.PI / 2, latGuong: [1, 1, -1] },
-];
-const GOC_DON = { huong: new THREE.Vector3(0, CAO, 1).normalize(), roll: 0, latGuong: null };
+const HUONG_NHIN = new THREE.Vector3(0, CAO, 1).normalize();
 
 // ---------- Giao diện ----------
 const chams = dsVat.map(() => {
@@ -101,7 +76,7 @@ function capNhatThongTin() {
   $('ten-vat').textContent = v.ten;
   $('mo-ta').textContent = v.moTa;
   chams.forEach((c, i) => c.classList.toggle('dang', i === S.chiSo));
-  $('che-do').textContent = S.cheDo4 ? '4 góc nhìn' : '1 góc nhìn';
+  guiTrangThai();
 }
 
 let hetThongBao = 0;
@@ -125,6 +100,18 @@ function tuongTac() {
   S.lanCuoiTuongTac = performance.now();
 }
 
+// Ẩn / hiện toàn bộ chữ và khung, chỉ còn nền đen + vật thể (nút giữa mép trên hoặc phím H)
+function anGiaoDien() {
+  const an = $('hud').classList.toggle('an');
+  document.body.classList.toggle('an-het', an);
+  $('nut-an').textContent = an ? '' : 'Ẩn giao diện';
+  $('nut-an').title = an ? 'Chạm để hiện lại giao diện' : 'Ẩn hết giao diện (phím H)';
+}
+$('nut-an').addEventListener('click', (e) => {
+  e.stopPropagation();
+  anGiaoDien();
+});
+
 // ---------- Bàn phím (dự phòng khi camera lỗi) ----------
 const dangGiu = new Set();
 window.addEventListener('keydown', (e) => {
@@ -143,17 +130,13 @@ window.addEventListener('keydown', (e) => {
     case 'KeyA': doiVat(-1); break;
     case 'KeyD': doiVat(1); break;
     case 'KeyR': S.tach = 0; S.zoom = 1; S.rotX = 0.15; S.rotY = 0; thongBao('Đặt lại'); break;
-    case 'KeyV': S.cheDo4 = !S.cheDo4; capNhatThongTin(); thongBao(S.cheDo4 ? '4 góc nhìn (kim tự tháp)' : '1 góc nhìn'); break;
-    case 'KeyM': S.latGuong = !S.latGuong; thongBao(S.latGuong ? 'Lật gương: bật' : 'Lật gương: tắt'); break;
-    case 'KeyH': $('hud').classList.toggle('an'); break;
+    case 'KeyN': S.xoay180 = !S.xoay180; thongBao(S.xoay180 ? 'Xoay 180°: bật' : 'Xoay 180°: tắt'); break;
+    case 'KeyM': S.latMotGoc = !S.latMotGoc; thongBao(S.latMotGoc ? 'Lật gương: bật' : 'Lật gương: tắt'); break;
+    case 'KeyH': anGiaoDien(); break;
     case 'KeyF':
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen();
       break;
-    case 'Equal': case 'NumpadAdd': S.kichThuoc = kep(S.kichThuoc + 0.01, 0.15, 0.5 - S.khe); break;
-    case 'Minus': case 'NumpadSubtract': S.kichThuoc = kep(S.kichThuoc - 0.01, 0.15, 0.5 - S.khe); break;
-    case 'BracketRight': S.khe = kep(S.khe + 0.01, 0, 0.5 - S.kichThuoc); break;
-    case 'BracketLeft': S.khe = kep(S.khe - 0.01, 0, 0.5 - S.kichThuoc); break;
   }
 });
 window.addEventListener('keyup', (e) => dangGiu.delete(e.code));
@@ -210,10 +193,11 @@ const xuLyCuChi = {
   },
 };
 
+let camMay = null; // camera của chính máy này
 async function batCamera() {
   $('nut-camera').hidden = true;
   try {
-    await batDauCuChi({
+    camMay = await batDauCuChi({
       video: $('video'),
       lopTay: $('lop-tay'),
       xuLy: xuLyCuChi,
@@ -227,50 +211,97 @@ async function batCamera() {
 }
 $('nut-camera').addEventListener('click', batCamera);
 
-// ---------- Vẽ ----------
-function veMotGoc(x, y, w, h, goc) {
-  renderer.setViewport(x, y, w, h);
-  renderer.setScissor(x, y, w, h);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  camera.position.copy(goc.huong).multiplyScalar(KHOANG_CACH);
-  camera.up.set(0, 1, 0);
-  camera.lookAt(0, 0, 0);
-  camera.rotateZ(goc.roll);
-  const lat = S.latGuong && !!goc.latGuong;
-  if (lat) guong.scale.set(...goc.latGuong);
-  else guong.scale.set(1, 1, 1);
-  latNhan(lat);
-  renderer.render(scene, camera);
+// ---------- Nhận lệnh từ điện thoại (camera điện thoại) ----------
+const HAM_DUOC_GOI = ['xoay', 'vuot', 'doiTach', 'thuPhong', 'thuLai', 'chonLop', 'nhan'];
+let congNhan = null;
+
+function guiTrangThai(chiMay) {
+  const v = dsVat[S.chiSo];
+  congNhan?.gui({ t: 'tt', ten: v.ten, coLop: !!v.chonLop }, chiMay);
 }
 
+function nhanLenh(m) {
+  if (!m || typeof m !== 'object') return;
+  if (HAM_DUOC_GOI.includes(m.f) && Array.isArray(m.a)) {
+    xuLyCuChi[m.f](...m.a);
+  } else if (typeof m.phim === 'string' && /^[A-Za-z]+$/.test(m.phim)) {
+    // Nút trên điện thoại = bấm phím tương ứng trên máy này
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: m.phim }));
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: m.phim }));
+  }
+}
+
+async function batNhanDienThoai() {
+  camMay?.dung();
+  camMay = null;
+  $('khung-camera').classList.add('dt');
+  $('nut-dt').hidden = true;
+  $('nut-camera').hidden = true;
+  $('tt-camera').textContent = 'Đang mở kết nối…';
+  $('nhan-cu-chi').textContent = 'Chờ điện thoại';
+  giuManHinh();
+  try {
+    congNhan = await moCongNhan({
+      khiCoLenh: nhanLenh,
+      khiCoMayMoi: (conn) => guiTrangThai(conn),
+      khiDoiTrangThai(tt, ma, chiTiet) {
+        $('ma-ghep').textContent = ma;
+        const chu = {
+          'dang-mo': 'Đang mở kết nối…',
+          cho: 'Mở trang dieu-khien.html trên điện thoại, nhập mã này',
+          noi: 'Đã nối với điện thoại',
+          loi: chiTiet,
+        }[tt];
+        $('tt-camera').textContent = chu;
+        if (tt === 'noi') thongBao('Điện thoại đã kết nối');
+        if (tt === 'cho') $('nhan-cu-chi').textContent = 'Chờ điện thoại';
+      },
+    });
+  } catch (e) {
+    console.error(e);
+    $('tt-camera').textContent = e.message + '. Vẫn dùng được phím tắt.';
+  }
+}
+$('nut-dt').addEventListener('click', batNhanDienThoai);
+
+// Giữ màn hình iPad luôn sáng
+let khoaManHinh = null;
+async function giuManHinh() {
+  try {
+    if ('wakeLock' in navigator && !khoaManHinh) {
+      khoaManHinh = await navigator.wakeLock.request('screen');
+      khoaManHinh.addEventListener('release', () => (khoaManHinh = null));
+    }
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && congNhan) giuManHinh();
+});
+
+// Chạm hai lần vào màn hình = toàn màn hình (iPad không có bàn phím để bấm F)
+$('man-hinh').addEventListener('dblclick', () => {
+  const el = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el);
+});
+
+// ---------- Vẽ ----------
 function ve() {
   const W = window.innerWidth;
   const H = window.innerHeight;
   renderer.setViewport(0, 0, W, H);
   renderer.setScissor(0, 0, W, H);
   renderer.clear();
-
-  if (!S.cheDo4) {
-    veMotGoc(0, 0, W, H, GOC_DON);
-    return;
-  }
-  const s = Math.min(W, H);
-  const v = s * S.kichThuoc;
-  const g = s * S.khe;
-  const cx = W / 2;
-  const cy = H / 2;
-  // toạ độ góc trên-trái của mỗi ô (tính từ trên xuống)
-  const vung = {
-    tren: [cx - v / 2, cy - g - v],
-    duoi: [cx - v / 2, cy + g],
-    trai: [cx - g - v, cy - v / 2],
-    phai: [cx + g, cy - v / 2],
-  };
-  for (const goc of GOC) {
-    const [x, y] = vung[goc.vung];
-    veMotGoc(x, H - y - v, v, v, goc); // WebGL tính y từ dưới lên
-  }
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  camera.position.copy(HUONG_NHIN).multiplyScalar(KHOANG_CACH);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(0, 0, 0);
+  if (S.xoay180) camera.rotateZ(Math.PI);
+  // Tấm hắt phản chiếu làm ảnh bị ngược trái–phải → M lật lại
+  guong.scale.set(S.latMotGoc ? -1 : 1, 1, 1);
+  latNhan(S.latMotGoc);
+  renderer.render(scene, camera);
 }
 
 function doiCo() {
@@ -281,7 +312,6 @@ doiCo();
 
 // ---------- Vòng lặp ----------
 const dongHo = new THREE.Clock();
-const bui = guong.getObjectByName('bui');
 
 let chuThichCu = null;
 
@@ -305,7 +335,6 @@ function vongLap() {
   giaDo.rotation.set(S.curX, S.curY, 0);
   S.curZoom += (S.zoom - S.curZoom) * k;
   giaDo.scale.setScalar(S.curZoom);
-  bui.rotation.y = t * 0.03;
 
   dsVat.forEach((v, i) => {
     const laVatHienTai = i === S.chiSo;
@@ -332,4 +361,6 @@ function vongLap() {
 
 capNhatThongTin();
 vongLap();
-batCamera();
+// index.html?dt → dùng camera điện thoại ngay, không bật camera của máy này
+if (new URLSearchParams(location.search).has('dt')) batNhanDienThoai();
+else batCamera();

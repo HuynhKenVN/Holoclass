@@ -12,6 +12,8 @@
 <body>
   <canvas id="man-hinh"></canvas>
 
+  <button id="nut-an" title="Ẩn hết giao diện (phím H)">Ẩn giao diện</button>
+
   <div id="hud">
     <div id="thong-tin" class="khung">
       <div class="logo">HoloClass · Nhóm 3</div>
@@ -24,7 +26,7 @@
     <div id="trang-thai" class="khung">
       <div id="nhan-cu-chi">Chưa thấy tay</div>
       <div class="thanh"><div id="thanh-tach"></div></div>
-      <div class="nho"><span id="che-do">4 góc nhìn</span> · mức tách</div>
+      <div class="nho">mức tách</div>
     </div>
 
     <div id="huong-dan" class="khung">
@@ -36,7 +38,7 @@
       <div>✊ Nắm tay → <b>thu lại</b></div>
       <div>☝️✌️ Tim: giơ 1–4 ngón (gập ngón cái), giữ yên → <b>bật/tắt lớp</b></div>
       <div class="tieu-de phim">Phím</div>
-      <div class="nho">← → ↑ ↓ xoay · A/D đổi · W/S tách · Z/X hoặc lăn chuột zoom · R đặt lại<br>Tim: 1–4 bật/tắt lớp · Máy phát: Space dừng/chạy<br>V đổi 1/4 góc · M lật gương · +/− cỡ · [ ] khe · H ẩn chữ · F toàn màn hình</div>
+      <div class="nho">← → ↑ ↓ xoay · A/D đổi · W/S tách · Z/X hoặc lăn chuột zoom · R đặt lại<br>Tim: 1–4 bật/tắt lớp · Máy phát: Space dừng/chạy<br>M lật gương · N xoay 180° · H ẩn chữ · F toàn màn hình</div>
     </div>
 
     <div id="khung-camera" class="khung">
@@ -44,8 +46,10 @@
         <video id="video" playsinline muted></video>
         <canvas id="lop-tay"></canvas>
       </div>
+      <div id="ma-ghep"></div>
       <div id="tt-camera" class="nho">Đang bật camera…</div>
       <button id="nut-camera" hidden>Bật lại camera</button>
+      <button id="nut-dt">📱 Dùng camera điện thoại</button>
     </div>
 
     <div id="thong-bao"></div>

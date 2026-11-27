@@ -27,6 +27,27 @@ html, body {
 
 #hud.an { display: none; }
 
+/* Nút ẩn giao diện: giữa mép trên. Khi đã ẩn, nút trong suốt hẳn nhưng vẫn chạm được để hiện lại */
+#nut-an {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  min-width: 120px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--vien);
+  background: var(--nen-khung);
+  color: var(--chu);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+body.an-het #nut-an { opacity: 0; border-color: transparent; background: transparent; }
+body.an-het { cursor: none; }
+
 .khung {
   position: fixed;
   background: var(--nen-khung);
@@ -71,7 +92,7 @@ b { color: var(--nhan); font-weight: 600; }
   transform: scaleX(-1); /* soi gương cho dễ điều khiển */
 }
 #tt-camera { margin-top: 6px; }
-#nut-camera {
+#nut-camera, #nut-dt {
   margin-top: 6px;
   width: 100%;
   padding: 6px;
@@ -81,6 +102,19 @@ b { color: var(--nhan); font-weight: 600; }
   color: var(--nhan);
   cursor: pointer;
   font: inherit;
+}
+
+/* Chế độ dùng camera điện thoại: ẩn khung video, hiện mã ghép to */
+#ma-ghep { display: none; }
+#khung-camera.dt .khung-video { display: none; }
+#khung-camera.dt #ma-ghep {
+  display: block;
+  font: 700 44px/1 ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: 0.25em;
+  text-align: center;
+  color: #fff;
+  padding: 10px 0 4px 0.25em;
+  text-shadow: 0 0 12px var(--nhan);
 }
 
 #thong-bao {

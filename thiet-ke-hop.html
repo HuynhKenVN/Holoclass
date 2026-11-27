@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HoloClass – Bản thiết kế hộp hologram</title>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Regular.ttf); }
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Mono"; src: url(poster-fonts/IBMPlexMono-Regular.ttf); }
+  :root { --muc: #1d2733; --nhat: #6b7785; --vien: #c9d2dc; --xanh: #0a84c6; --cam: #e8730c; --giay: #fbfcfd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1754px; height: 1240px; background: var(--giay); color: var(--muc); font-family: "WS", "Segoe UI", sans-serif; overflow: hidden; }
+  .trang { position: absolute; inset: 22px; border: 2px solid var(--muc); }
+  header { position: absolute; left: 22px; right: 22px; top: 22px; height: 70px; border-bottom: 2px solid var(--muc);
+           display: flex; align-items: center; padding: 0 22px; gap: 26px; }
+  header h1 { font-size: 27px; font-weight: 700; letter-spacing: .3px; }
+  header .phu { font-size: 15px; color: var(--nhat); }
+  header .khoi { margin-left: auto; display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12.5px; }
+  header .khoi b { font-family: "Mono"; font-weight: 400; }
+  .o { position: absolute; border: 1px solid var(--vien); background: #fff; }
+  .o > .tieu-de { position: absolute; z-index: 2; left: 12px; top: 8px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+  .o > .tieu-de span { font-weight: 400; color: var(--nhat); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  #o3d { left: 40px; top: 108px; width: 870px; height: 640px; }
+  #canvas3d { position: absolute; inset: 0; }
+  #nhan3d { position: absolute; inset: 0; }
+  #oBang { left: 40px; top: 760px; width: 870px; height: 440px; }
+  #oCat { left: 924px; top: 108px; width: 790px; height: 470px; }
+  #oChieu { left: 924px; top: 590px; width: 790px; height: 340px; }
+  #oGhiChu { left: 924px; top: 942px; width: 790px; height: 258px; }
+  svg text { font-family: "WS", "Segoe UI", sans-serif; }
+  table { position: absolute; left: 12px; right: 12px; top: 36px; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; font-size: 11px; color: var(--nhat); text-transform: uppercase; letter-spacing: .5px; font-weight: 400;
+       border-bottom: 1.5px solid var(--muc); padding: 4px 6px; }
+  td { border-bottom: 1px solid #e3e8ee; padding: 3px 6px; vertical-align: top; }
+  td.so { font-family: "Mono"; width: 28px; }
+  td.so i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--muc); color: #fff; font-style: normal; font-size: 11px; }
+  td.kt { font-family: "Mono"; white-space: nowrap; }
+  tr:not(:last-child) > td:nth-child(3) { white-space: nowrap; }
+  td.sl { font-family: "Mono"; text-align: center; }
+  .den { display: inline-block; width: 10px; height: 10px; background: #1b1d22; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .trong { display: inline-block; width: 10px; height: 10px; background: #d7eefa; border: 1px solid #6aa9cc; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .ghi { position: absolute; left: 14px; right: 14px; top: 36px; font-size: 12px; line-height: 1.42; columns: 2; column-gap: 26px; }
+  .ghi p { break-inside: avoid; margin-bottom: 7px; }
+  .ghi b { color: var(--muc); }
+</style>
+</head>
+<body>
+<div class="trang"></div>
+<header>
+  <h1>HoloClass · Hộp hologram một mặt nhìn</h1>
+  <div class="phu">Pepper's Ghost tấm 45° · iPad 11 inch úp trên nắp · điện thoại nhận cử chỉ giấu trong đế</div>
+  <div class="khoi">
+    <span>Nhóm</span><b>APEX · Nhóm 03</b>
+    <span>Đơn vị</span><b>mm</b>
+    <span>Bản / ngày</span><b>02 · sửa 2 · 27/11/2026</b>
+  </div>
+</header>
+
+<div class="o" id="o3d">
+  <div class="tieu-de">Hình phối cảnh <span>mặt trong suốt vẽ mờ để thấy tấm hắt bên trong</span></div>
+  <canvas id="canvas3d"></canvas>
+  <svg id="nhan3d"></svg>
+</div>
+
+<div class="o" id="oCat">
+  <div class="tieu-de">Mặt cắt dọc giữa hộp <span>đường đi ánh sáng và vùng camera</span></div>
+  <svg id="svgCat" width="790" height="470"></svg>
+</div>
+
+<div class="o" id="oChieu">
+  <div class="tieu-de">Hình chiếu đứng và hình chiếu bằng</div>
+  <svg id="svgChieu" width="790" height="340"></svg>
+</div>
+
+<div class="o" id="oBang">
+  <div class="tieu-de">Bảng vật liệu cần cắt <span>mica trong 2 mm + fomex đen 5 mm; tự cắt hoặc nhờ tiệm</span></div>
+  <table>
+    <tr><th>#</th><th>Chi tiết</th><th>Vật liệu</th><th>Kích thước (mm)</th><th>SL</th><th>Ghi chú</th></tr>
+    <tr><td class="so"><i>1</i></td><td>Đế: mặt trên + đáy</td><td><span class="den"></span>Fomex 5</td><td class="kt">262 × 186</td><td class="sl">2</td><td>Mặt trên đế cũng là đáy hộp; lót giấy nhung đen phần trong hộp</td></tr>
+    <tr><td class="so"><i>1</i></td><td>Đế: trước + sau</td><td><span class="den"></span>Fomex 5</td><td class="kt">262 × 90</td><td class="sl">2</td><td>Mặt trước khoét khe camera 40 × 16 (tâm cách mép phải 66, mép trên 27); mặt sau khoan lỗ thoát nhiệt</td></tr>
+    <tr><td class="so"><i>1</i></td><td>Đế: 2 mặt bên</td><td><span class="den"></span>Fomex 5</td><td class="kt">176 × 90</td><td class="sl">2</td><td>Bên phải khoét rãnh 80 × 14 từ mép dưới lên, sát mặt trước, để luồn điện thoại</td></tr>
+    <tr><td class="so"><i>2</i></td><td>Mặt sau</td><td><span class="trong"></span>Mica 2</td><td class="kt">262 × 180</td><td class="sl">1</td><td>Trong suốt; khi demo quay mặt sau vào tường tối hoặc phủ vải đen</td></tr>
+    <tr><td class="so"><i>3</i></td><td>Mặt trước</td><td><span class="trong"></span>Mica 2</td><td class="kt">262 × 180</td><td class="sl">1</td><td>Mặt người xem nhìn vào</td></tr>
+    <tr><td class="so"><i>4</i></td><td>Mặt bên</td><td><span class="trong"></span>Mica 2</td><td class="kt">182 × 180</td><td class="sl">2</td><td>Kẹp giữa mặt trước và mặt sau</td></tr>
+    <tr><td class="so"><i>5</i></td><td>Nắp</td><td><span class="den"></span>Fomex 5</td><td class="kt">262 × 192</td><td class="sl">1</td><td>Khoét cửa sổ 232 × 162 ở giữa; lót nhung mặt dưới; iPad đặt thẳng lên, không viền</td></tr>
+    <tr><td class="so"><i>6</i></td><td>Tấm hắt 45°</td><td><span class="trong"></span>Mica 2</td><td class="kt">254 × 252</td><td class="sl">1</td><td>Trượt vào ray, không dán; giữ màng bảo vệ đến trước demo</td></tr>
+    <tr><td class="so"><i>7</i></td><td>Ray đỡ tấm hắt</td><td><span class="trong"></span>Mica 2</td><td class="kt">250 × 10</td><td class="sl">4</td><td>2 thanh mỗi bên, dán chéo 45°, chừa khe 2,5 mm</td></tr>
+    <tr><td class="so"><i>8</i></td><td>Ray giữ điện thoại</td><td><span class="den"></span>Fomex 5</td><td class="kt">252 × 8 · 10 × 11</td><td class="sl">3</td><td>1 thanh trên đáy, 1 thanh dưới mặt trên, cách mặt trước 11 mm; khối chặn đầu trái</td></tr>
+    <tr><td class="so"><i>·</i></td><td>Phụ kiện</td><td colspan="4">Keo 502 (fomex, fomex–mica), keo dán mica acrylic (mica–mica), băng keo trong, giấy nhung đen, 4 chân cao su, 4 miếng silicon dưới iPad, cáp sạc.</td></tr>
+  </table>
+</div>
+
+<div class="o" id="oGhiChu">
+  <div class="tieu-de">Ghi chú lắp ráp và vận hành</div>
+  <div class="ghi">
+    <p><b>Nguyên lý.</b> iPad úp màn hình xuống qua cửa sổ nắp. Ánh sáng đi xuống, gặp tấm hắt 45° rồi bật ngang ra mặt trước. Ảnh ảo hiện ở sát mặt sau. Mặt sau trong suốt nên cần nền tối phía sau hộp để vật thể nổi, như lơ lửng.</p>
+    <p><b>Ảnh bị lật.</b> Mép màn hình phía sau thành mép trên của ảnh. Web demo cần chế độ 1 góc nhìn (phím V) và nút lật ảnh; thử bằng mắt để chọn lật ngang hay lật dọc.</p>
+    <p><b>Kết nối.</b> Điện thoại mở trang nhận cử chỉ (camera sau + MediaPipe), gửi tọa độ 21 điểm khớp qua Wi-Fi (WebSocket hoặc WebRTC) sang iPad. Hai máy dùng chung một mạng, có thể là điểm phát của điện thoại.</p>
+    <p><b>Vùng cử chỉ.</b> Camera sau nhìn thẳng ra trước qua khe ở đế, cao 68 mm so với mặt bàn, nhận tay ở cách hộp 0,5–2 m. Nếu tay thường giơ cao hơn khung hình, kê một nêm nhỏ cho điện thoại ngửa lên 5–10°.</p>
+    <p><b>Lắp ráp.</b> Xem từng bước trong lap-rap-holoclass.png. Fomex dán bằng 502; mica với mica dán bằng keo acrylic (502 để lại vệt mờ trắng trên mica trong).</p>
+    <p><b>Khi trình chiếu.</b> Phòng tối, sau hộp là tường tối hoặc vải đen, iPad sáng 100%, nền web đen. Bóc màng bảo vệ tấm hắt ngay trước demo.</p>
+  </div>
+</div>
+
+<script type="module" src="thiet-ke-hop.js"></script>
+</body>
+</html>

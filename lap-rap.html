@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>HoloClass – Hướng dẫn lắp ráp</title>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<style>
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Regular.ttf); }
+  @font-face { font-family: "WS"; src: url(poster-fonts/WorkSans-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Mono"; src: url(poster-fonts/IBMPlexMono-Regular.ttf); }
+  :root { --muc: #1d2733; --nhat: #6b7785; --vien: #c9d2dc; --cam: #e8730c; --giay: #fbfcfd; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1754px; height: 1240px; background: var(--giay); color: var(--muc); font-family: "WS", "Segoe UI", sans-serif; overflow: hidden; }
+  .trang { position: absolute; inset: 22px; border: 2px solid var(--muc); }
+  header { position: absolute; left: 22px; right: 22px; top: 22px; height: 70px; border-bottom: 2px solid var(--muc);
+           display: flex; align-items: center; padding: 0 22px; gap: 24px; }
+  header h1 { font-size: 25px; font-weight: 700; white-space: nowrap; }
+  header .phu { font-size: 12px; color: var(--nhat); line-height: 1.45; flex: 1; min-width: 0; }
+  header .phu b { color: var(--muc); font-weight: 700; }
+  header .khoi { margin-left: auto; display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12.5px; white-space: nowrap; }
+  header .khoi b { font-family: "Mono"; font-weight: 400; }
+  #luoi { position: absolute; left: 40px; top: 108px; width: 1674px; height: 1094px;
+          display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 14px; }
+  .buoc { position: relative; border: 1px solid var(--vien); background: #fff; }
+  .dau { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; align-items: center; gap: 10px; }
+  .so { width: 30px; height: 30px; border-radius: 50%; background: var(--muc); color: #fff; display: grid; place-items: center;
+        font-family: "Mono"; font-size: 15px; flex: none; }
+  .ten { font-size: 14.5px; font-weight: 700; line-height: 1.2; }
+  .hinh { position: absolute; left: 6px; top: 50px; width: 310px; height: 320px; }
+  .hinh canvas, .hinh svg { position: absolute; inset: 0; width: 310px; height: 320px; }
+  .mo { position: absolute; left: 14px; right: 12px; top: 378px; font-size: 12.2px; line-height: 1.42; }
+  .mo li { margin: 0 0 3px 14px; }
+  .keo { position: absolute; right: 10px; top: 52px; display: flex; gap: 5px; z-index: 2; }
+  .keo span { font-size: 10.5px; padding: 2px 7px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
+  .k502 { color: #9a4a00; border-color: #e8a15c; background: #fff4ea; }
+  .kac { color: #1f6f99; border-color: #8cc5e3; background: #eef8fd; }
+  .kbk { color: #555; border-color: #bbb; background: #f5f5f5; }
+  svg text { font-family: "WS", "Segoe UI", sans-serif; }
+  /* chế độ một bước (?buoc=N), khổ 1600 × 900 */
+  body.mot { width: 1600px; height: 900px; background: #fff; }
+  body.mot header, body.mot #luoi { display: none; }
+  body.mot .trang { inset: 16px; }
+  #mot .hinh { position: absolute; left: 36px; top: 26px; width: 310px; height: 320px; transform: scale(2.65); transform-origin: 0 0; }
+  #mot .cot { position: absolute; left: 905px; top: 40px; right: 48px; bottom: 40px; border-left: 1px solid var(--vien); padding-left: 40px; }
+  #mot .buocSo { font-family: "Mono"; font-size: 16px; color: var(--nhat); letter-spacing: 1px; margin-top: 8px; }
+  #mot .dau { position: static; display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  #mot .so { width: 64px; height: 64px; font-size: 30px; }
+  #mot .ten { font-size: 34px; line-height: 1.15; }
+  #mot .keo { position: static; margin-top: 22px; }
+  #mot .keo span { font-size: 15px; padding: 4px 12px; border-radius: 14px; }
+  #mot .mo { position: static; margin-top: 26px; font-size: 21px; line-height: 1.5; }
+  #mot .mo li { margin: 0 0 14px 24px; }
+  #mot .chan { position: absolute; left: 40px; bottom: 0; font-size: 13px; color: var(--nhat); }
+</style>
+</head>
+<body>
+<div class="trang"></div>
+<header>
+  <h1>HoloClass · Lắp ráp hộp hologram</h1>
+  <div class="phu"><b>Vật liệu:</b> mica trong 2 mm · fomex đen 5 mm · keo 502 · keo dán mica acrylic · băng keo trong · giấy nhung đen · 4 chân cao su · 4 miếng silicon<br>
+    <b>Dụng cụ:</b> dao móc cắt mica · dao rọc giấy · thước sắt · ê ke · giấy nhám 400–800 · bút · dùi hoặc khoan tay</div>
+  <div class="khoi"><span>Nhóm</span><b>APEX · Nhóm 03</b><span>Đơn vị</span><b>mm</b><span>Bản / ngày</span><b>02 · 27/11/2026</b></div>
+</header>
+<div id="luoi"></div>
+<script type="module" src="lap-rap.js"></script>
+</body>
+</html>

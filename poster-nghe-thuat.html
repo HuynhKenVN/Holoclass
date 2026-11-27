@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>HoloClass · Ánh Sáng Gấp Bốn</title>
+  <link rel="stylesheet" href="poster-nghe-thuat.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+<main class="canvas">
+  <!-- Lớp hình học: khung, vạch chia, hình vuông đồng tâm, đường chéo (vẽ bằng JS) -->
+  <svg id="hinh-hoc" width="1240" height="1754" viewBox="0 0 1240 1754" aria-hidden="true"></svg>
+
+  <!-- Bốn góc nhìn quanh tâm -->
+  <img class="goc goc-tren" data-goc="sau" alt="">
+  <img class="goc goc-phai" data-goc="phai" alt="">
+  <img class="goc goc-duoi" data-goc="truoc" alt="">
+  <img class="goc goc-trai" data-goc="trai" alt="">
+
+  <div class="nhan-goc ng-tren">III · SAU</div>
+  <div class="nhan-goc ng-phai">II · PHẢI</div>
+  <div class="nhan-goc ng-duoi">I · TRƯỚC</div>
+  <div class="nhan-goc ng-trai">IV · TRÁI</div>
+
+  <section class="chu">
+    <p class="dong-nho">Thiết bị hologram 3D · Điều khiển bằng cử chỉ tay</p>
+    <h1>HoloClass</h1>
+    <p class="thong-diep">Đưa bài học ra khỏi trang sách.</p>
+
+    <div class="chu-giai">
+      <div><span>I.</span> Vấn đề<em>Kiến thức 3D, hình vẽ 2D.</em></div>
+      <div><span>II.</span> Giải pháp<em>Hologram 4 phía, cử chỉ tay.</em></div>
+      <div><span>III.</span> Tác động<em>Hiểu bằng trải nghiệm.</em></div>
+    </div>
+
+    <div class="mau-vat">
+      <figure><img data-vat="4" alt=""><figcaption>01 Toán</figcaption></figure>
+      <figure><img data-vat="6" alt=""><figcaption>02 Vật lí</figcaption></figure>
+      <figure><img data-vat="5" alt=""><figcaption>03 Sinh</figcaption></figure>
+      <figure><img data-vat="1" alt=""><figcaption>04 Sinh</figcaption></figure>
+      <figure><img data-vat="3" alt=""><figcaption>05 Hóa</figcaption></figure>
+      <figure><img data-vat="2" alt=""><figcaption>06 Địa</figcaption></figure>
+      <figure><img data-vat="0" alt=""><figcaption>07 Khoa học</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="chan">
+    <span>Nhóm APEX · FIT@HCMUS · Kỹ năng mềm</span>
+    <span>4 × 45° · Pepper's Ghost</span>
+  </footer>
+</main>
+<script type="module" src="poster-nghe-thuat.js"></script>
+</body>
+</html>

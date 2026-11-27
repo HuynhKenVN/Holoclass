@@ -32,15 +32,23 @@ Mẹo: ngồi cách webcam khoảng 50–80 cm, đủ sáng, tay nằm gọn tro
 5. Hình chóp S.ABCD (Toán 12): góc giữa SC và đáy = 45°, tách ra = hình khai triển
 6. Quả tim đang đập: bật/tắt lớp bất kỳ (1 màng ngoài tim, 2 mạch vành, 3 cơ tim, 4 mạch máu lớn), lõi 4 buồng tim, van, dòng máu xanh/đỏ
 7. Máy phát điện xoay chiều (Vật lí 12): khung dây, đường sức B, vectơ n, I, F, đồ thị Φ và e
-- `V` đổi 4 góc nhìn ↔ 1 góc nhìn (dùng 1 góc khi chiếu lên máy chiếu)
-- `M` bật/tắt lật gương · `+` / `−` cỡ ô hình · `[` / `]` khoảng cách tới tâm
-- `H` ẩn chữ hướng dẫn · `F` toàn màn hình
+- `M` lật gương trái–phải · `N` xoay 180°
+- `H` hoặc nút **Ẩn giao diện** (giữa mép trên) ẩn hết chữ, chỉ còn nền đen + vật thể; chạm lại chỗ đó để hiện · `F` toàn màn hình
 
 ## Dùng với hộp Pepper's Ghost
-- Chế độ **4 góc nhìn**: ô dưới = mặt trước, ô phải = mặt phải, ô trên = mặt sau, ô trái = mặt trái. Đứng phía nào cũng thấy đúng mặt đó.
-- Đặt đỉnh nhọn kim tự tháp vào giữa màn hình. Bấm `H` và `F` để chỉ còn nền đen và vật thể.
-- Chỉnh `+/−` và `[ ]` cho mỗi ô nằm vừa trên một tấm nhựa.
-- Nếu ảnh trong tấm nhựa bị ngược trái phải, bấm `M`.
+- Úp iPad lên cửa sổ nắp hộp, màn hình hướng xuống tấm hắt 45°. Vật thể hiện ở giữa màn hình.
+- Bấm `H` (hoặc nút **Ẩn giao diện**) và `F` để chỉ còn nền đen và vật thể.
+- Nếu ảnh trong tấm hắt bị ngược trái phải, bấm `M`; nếu bị lộn ngược, bấm `N`. Phóng to / thu nhỏ bằng `Z` / `X`.
+
+## Dùng camera điện thoại điều khiển iPad (hộp một mặt)
+Điện thoại nhận cử chỉ bằng camera sau, chỉ gửi lệnh sang iPad (không gửi hình), qua WebRTC/PeerJS. Cả hai máy cần internet.
+1. Trang phải mở bằng **https** (điện thoại chỉ cho dùng camera trên trang https). Thử ở nhà không cần đưa lên mạng: bấm đúp `chay-https.bat` (hoặc `python chay-https.py`), laptop và điện thoại chung Wi-Fi, laptop mở `https://localhost:8443/index.html?dt`, điện thoại mở địa chỉ `https://<IP laptop>:8443/dieu-khien.html` mà cửa sổ in ra. Chứng chỉ tự ký nên trình duyệt báo "không riêng tư": bấm Nâng cao → Tiếp tục. Windows hỏi tường lửa thì cho phép Python ở mạng Riêng tư.
+2. iPad: mở `index.html?dt` (hoặc bấm nút **📱 Dùng camera điện thoại**). Góc phải dưới hiện mã 4 số; mã giữ nguyên cho lần sau.
+3. Điện thoại: mở `dieu-khien.html`, nhập mã, bấm **Kết nối**, cho phép camera. Có thể mở thẳng `dieu-khien.html?ma=1234`.
+4. Trên điện thoại bấm **Lật gương** / **Xoay 180°** cho tới khi hình trong tấm hắt đúng chiều, **Ẩn / hiện chữ** để chỉ còn vật thể.
+5. Trên iPad chạm hai lần vào màn hình để vào toàn màn hình (làm trước khi úp iPad lên nắp hộp).
+- Nếu Wi-Fi trường chặn kết nối: điện thoại bật 4G phát Wi-Fi, iPad bắt vào.
+- Các nút trên điện thoại vẫn dùng được khi camera không nhận được tay.
 
 ## Chỉnh độ nhạy
 Các ngưỡng nằm ở đầu file `cu-chi.js` (biến `NGUONG`), có ghi chú từng dòng.

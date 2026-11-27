@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Poster HoloClass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;0,900;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="poster.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+<main class="poster">
+
+  <header class="dau">
+    <span>FIT@HCMUS · Kỹ năng mềm</span>
+    <span>Nhóm <b>APEX</b></span>
+  </header>
+
+  <section class="tieu-de">
+    <h1>Holo<span>Class</span></h1>
+    <p class="phu">Hologram 3D tương tác bằng cử chỉ tay cho lớp học</p>
+  </section>
+
+  <section class="hero">
+    <div class="hao-quang"></div>
+    <div class="chum-sang"></div>
+    <img id="anh-hero" class="holo" alt="Quả tim 3D dạng hologram">
+    <svg class="sach" viewBox="0 0 600 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="giay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffb547" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#ffb547" stop-opacity="0.04"/>
+        </linearGradient>
+      </defs>
+      <path d="M300 70 Q190 40 40 62 L58 190 Q190 168 300 196 Z" fill="url(#giay)" stroke="#ffb547" stroke-width="3"/>
+      <path d="M300 70 Q410 40 560 62 L542 190 Q410 168 300 196 Z" fill="url(#giay)" stroke="#ffb547" stroke-width="3"/>
+      <g stroke="#ffb547" stroke-opacity="0.55" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M80 90 Q180 74 270 92"/><path d="M84 112 Q180 96 270 114"/><path d="M88 134 Q180 118 270 136"/><path d="M92 156 Q160 144 220 154"/>
+        <path d="M330 92 Q420 74 520 90"/><path d="M330 114 Q420 96 516 112"/><path d="M330 136 Q420 118 512 134"/><path d="M380 154 Q440 144 508 156"/>
+      </g>
+      <path d="M300 70 L300 196" stroke="#ffb547" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <p class="thong-diep">Đưa bài học ra khỏi<br><em>trang sách.</em></p>
+
+  <section class="ba-y">
+    <div class="y van-de">
+      <span class="nhan">Vấn đề</span>
+      <p>Kiến thức 3D vẫn dạy bằng hình 2D, học sinh khó hình dung.</p>
+    </div>
+    <div class="mui">→</div>
+    <div class="y giai-phap">
+      <span class="nhan">Giải pháp</span>
+      <p>Vật thể 3D nổi giữa lớp, điều khiển bằng cử chỉ tay.</p>
+    </div>
+    <div class="mui">→</div>
+    <div class="y tac-dong">
+      <span class="nhan">Tác động</span>
+      <p>Học sinh hiểu qua trải nghiệm, nhớ lâu hơn.</p>
+    </div>
+  </section>
+
+  <section class="dai-bai">
+    <div class="luoi-bai">
+      <figure><img data-vat="4" alt="Hình chóp"><figcaption>Toán</figcaption></figure>
+      <figure><img data-vat="6" alt="Máy phát điện"><figcaption>Vật lí</figcaption></figure>
+      <figure><img data-vat="5" alt="Quả tim"><figcaption>Sinh học</figcaption></figure>
+      <figure><img data-vat="1" alt="DNA"><figcaption>Sinh học</figcaption></figure>
+      <figure><img data-vat="3" alt="Nguyên tử"><figcaption>Hóa học</figcaption></figure>
+      <figure><img data-vat="2" alt="Núi lửa"><figcaption>Địa lí</figcaption></figure>
+      <figure><img data-vat="0" alt="Hệ Mặt Trời"><figcaption>Khoa học</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="chan">Nhóm <b>APEX</b> · Khoa CNTT · Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM</footer>
+</main>
+<script type="module" src="poster.js"></script>
+</body>
+</html>
