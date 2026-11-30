@@ -384,137 +384,115 @@ function nguyenTu() {
   };
 }
 
-// ---------- 5. Hình chóp S.ABCD (Toán 12) ----------
-// Đáy ABCD vuông cạnh a, SA ⊥ (ABCD), SA = a√2. Góc giữa SC và (ABCD)?
-function hinhChop() {
+// ---------- 5. Sợi dây quấn hình lập phương (Toán 12) ----------
+// Lập phương ABCD.A'B'C'D' cạnh 10, dây áp sát các mặt nối A với C'. Dây ngắn nhất?
+// Tách = trải mặt bên BCC'B' quay quanh cạnh BB' cho nằm cùng mặt phẳng với ABB'A'.
+function hinhLapPhuong() {
   const group = new THREE.Group();
   const trong = new THREE.Group();
+  const khung = new THREE.Group();
   group.add(trong);
+  trong.add(khung);
 
-  const a = 1.8;
-  const h = a * Math.SQRT2;
-  const y0 = -1.2;
-  const A = V(-a / 2, y0, a / 2);
-  const B = V(a / 2, y0, a / 2);
-  const C = V(a / 2, y0, -a / 2);
-  const D = V(-a / 2, y0, -a / 2);
-  const S = V(A.x, y0 + h, A.z);
-  const tam = V(0, y0, 0);
+  const a = 1.5;
+  const h = a / 2;
+  const y0 = -a / 2;
+  const y1 = y0 + a;
+  const A = V(-h, y0, h), B = V(h, y0, h), C = V(h, y0, -h), D = V(-h, y0, -h);
+  const A1 = V(-h, y1, h), B1 = V(h, y1, h), C1 = V(h, y1, -h), D1 = V(-h, y1, -h);
+  const M = V(h, y0 + a / 2, h); // trung điểm BB'
 
+  const canh = (nhom, p, q, vl, r = 0.018) => {
+    const c = taoThanh(r, vl);
+    datThanh(c, p, q);
+    nhom.add(c);
+  };
+  const mat = (nhom, pts, mau, doTrong) => {
+    const [p, q, r, s] = pts;
+    const geo = new THREE.BufferGeometry().setFromPoints([p, q, r, p, r, s]);
+    geo.computeVertexNormals();
+    nhom.add(new THREE.Mesh(geo, vatLieuTrong(mau, doTrong)));
+  };
+  const nhan = (nhom, chu, p, lech, o) => {
+    const n = taoNhan(chu, { co: 0.24, ...o });
+    n.position.copy(p).add(lech);
+    nhom.add(n);
+    return n;
+  };
+  const vlDay = vatLieu(0xffe14d, { phatSang: 1 });
+
+  // Mặt trước ABB'A' (đứng yên)
+  const truoc = new THREE.Group();
+  khung.add(truoc);
+  mat(truoc, [A, B, B1, A1], 0x3d8bff, 0.25);
   const vlCanh = vatLieu(0xdff1ff, { phatSang: 0.6 });
+  for (const [p, q] of [[A, B], [B, B1], [B1, A1], [A1, A]]) canh(truoc, p, q, vlCanh);
+  canh(truoc, A, M, vlDay, 0.036);
+  nhan(truoc, 'A', A, V(-0.18, -0.12, 0.05));
+  nhan(truoc, 'B', B, V(0.02, -0.2, 0.12));
+  nhan(truoc, "A'", A1, V(-0.2, 0.1, 0.05));
+  nhan(truoc, "B'", B1, V(0.02, 0.2, 0.12));
+  nhan(truoc, 'M', M, V(-0.2, 0.06, 0.12), { mau: '#ffe14d' });
+  nhan(truoc, '10', A.clone().lerp(B, 0.5), V(0, -0.2, 0.1), { mau: '#bfe9ff', co: 0.2 });
 
-  // Đáy
-  const geoDay = new THREE.BufferGeometry().setFromPoints([A, B, C, A, C, D]);
-  geoDay.computeVertexNormals();
-  trong.add(new THREE.Mesh(geoDay, vatLieuTrong(0x3d8bff, 0.22)));
-  for (const [p, q] of [[A, B], [B, C], [C, D], [D, A]]) {
-    const c = taoThanh(0.022, vlCanh);
-    datThanh(c, p, q);
-    trong.add(c);
-  }
+  // Mặt bên BCC'B': quay quanh trục đứng qua B (cạnh BB')
+  const ben = new THREE.Group();
+  ben.position.set(B.x, 0, B.z);
+  khung.add(ben);
+  const r = (p) => p.clone().sub(V(B.x, 0, B.z)); // toạ độ so với trục quay
+  mat(ben, [r(B), r(C), r(C1), r(B1)], 0x59ffa0, 0.28);
+  const vlCanhBen = vatLieu(0xdff1ff, { phatSang: 0.6 });
+  for (const [p, q] of [[B, C], [C, C1], [C1, B1]]) canh(ben, r(p), r(q), vlCanhBen);
+  canh(ben, r(M), r(C1), vlDay, 0.036);
+  nhan(ben, 'C', r(C), V(0.18, -0.14, 0));
+  nhan(ben, "C'", r(C1), V(0.2, 0.12, 0));
+  nhan(ben, '10', r(C).lerp(r(C1), 0.5), V(0.2, 0, 0), { mau: '#bfe9ff', co: 0.2 });
 
-  // Mặt bên: mỗi mặt quay quanh cạnh đáy của nó để trải phẳng ra (hình khai triển)
-  const MAT = [
-    [A, B, 0xff7a59],
-    [B, C, 0x59ffa0],
-    [C, D, 0xffd259],
-    [D, A, 0xb07aff],
-  ];
-  const matBen = MAT.map(([P, Q, mau]) => {
-    const truc = Q.clone().sub(P).normalize();
-    const chan = P.clone().addScaledVector(truc, S.clone().sub(P).dot(truc)); // chân đường vuông góc từ S xuống PQ
-    const u = S.clone().sub(chan);
-    const ra = chan.clone().sub(tam).setY(0).normalize().multiplyScalar(u.length()); // hướng trải ra ngoài
-    const goc = Math.atan2(u.clone().cross(ra).dot(truc), u.dot(ra));
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
-    trong.add(new THREE.Mesh(geo, vatLieuTrong(mau, 0.3)));
-    const c1 = taoThanh(0.022, vlCanh);
-    const c2 = taoThanh(0.022, vlCanh);
-    const nhanS = taoNhan('S', { co: 0.26 });
-    trong.add(c1, c2, nhanS);
-    return { P, Q, chan, u, truc, goc, geo, c1, c2, nhanS };
-  });
+  // Phần còn lại của khối (mờ dần khi trải)
+  const phu = new THREE.Group();
+  khung.add(phu);
+  for (const [pts, mau] of [[[A, D, D1, A1], 0x9bb3c9], [[D, C, C1, D1], 0x9bb3c9], [[A1, B1, C1, D1], 0x9bb3c9], [[A, B, C, D], 0x9bb3c9]]) mat(phu, pts, mau, 0.08);
+  const vlCanhPhu = vatLieu(0xdff1ff, { phatSang: 0.5, doTrong: 0.9 });
+  for (const [p, q] of [[A, D], [D, C], [D, D1], [D1, C1], [A1, D1], [B, C], [C, C1], [B1, C1]]) canh(phu, p, q, vlCanhPhu, 0.014);
+  nhan(phu, 'D', D, V(-0.18, -0.12, 0));
+  nhan(phu, "D'", D1, V(-0.2, 0.12, 0));
 
-  // Nhãn đỉnh đáy
-  for (const [p, ten] of [[A, 'A'], [B, 'B'], [C, 'C'], [D, 'D']]) {
-    const n = taoNhan(ten, { co: 0.26 });
-    n.position.copy(p).add(p.clone().sub(tam).setY(0).normalize().multiplyScalar(0.25)).setY(y0 - 0.08);
-    trong.add(n);
-  }
+  // Đường "đoán": A → C (đường chéo đáy) → C' — dài 10√2 + 10 ≈ 24,1
+  const doan = new THREE.Group();
+  khung.add(doan);
+  const vlDo = vatLieu(0xff5a5a, { phatSang: 0.9, doTrong: 0.95 });
+  canh(doan, A, C, vlDo, 0.026);
+  canh(doan, C, C1, vlDo, 0.026);
+  nhan(doan, '≈ 24,1', A.clone().lerp(C, 0.5), V(0, -0.16, 0), { mau: '#ff8a8a', co: 0.2 });
 
-  // Phần phân tích bài toán (mờ dần khi trải hình)
-  const phanTich = new THREE.Group();
-  trong.add(phanTich);
-  const caoSA = taoThanh(0.038, vatLieu(0xff4d4d, { phatSang: 0.9 }));
-  datThanh(caoSA, A, S);
-  const sc = taoThanh(0.036, vatLieu(0xffe14d, { phatSang: 0.9 }));
-  datThanh(sc, S, C);
-  const ac = taoThanh(0.03, vatLieu(0x4dd8ff, { phatSang: 0.9 }));
-  datThanh(ac, A, C);
-  phanTich.add(caoSA, sc, ac);
-
-  // Cung góc φ tại C giữa CA và CS
-  const u1 = A.clone().sub(C).normalize();
-  const u2 = S.clone().sub(C).normalize();
-  const diemCung = [];
-  for (let k = 0; k <= 24; k++) diemCung.push(C.clone().add(u1.clone().lerp(u2, k / 24).normalize().multiplyScalar(0.45)));
-  phanTich.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(diemCung), 32, 0.014, 6), vatLieu(0xffe14d, { phatSang: 1 })));
-  const nhanPhi = taoNhan('φ = 45°', { mau: '#ffe14d', co: 0.22 });
-  nhanPhi.position.copy(C).add(u1.clone().add(u2).normalize().multiplyScalar(0.75));
-  phanTich.add(nhanPhi);
-
-  // Dấu góc vuông tại A (SA ⊥ AC)
-  const k = 0.17;
-  const huongAC = C.clone().sub(A).normalize();
-  const p1 = A.clone().add(V(0, k, 0));
-  const p2 = p1.clone().addScaledVector(huongAC, k);
-  const p3 = A.clone().addScaledVector(huongAC, k);
-  const vlVuong = vatLieu(0xffffff, { phatSang: 0.8 });
-  for (const [p, q] of [[p1, p2], [p2, p3]]) {
-    const c = taoThanh(0.01, vlVuong);
-    datThanh(c, p, q);
-    phanTich.add(c);
-  }
-  const nhanSA = taoNhan('a√2', { mau: '#ff7a7a', co: 0.2 });
-  nhanSA.position.copy(A).add(V(-0.28, h / 2, 0.1));
-  const nhanA = taoNhan('a', { mau: '#bfe9ff', co: 0.2 });
-  nhanA.position.copy(A).lerp(B, 0.5).add(V(0, -0.12, 0.28));
-  phanTich.add(nhanSA, nhanA);
+  // Kết quả khi trải phẳng
+  const ketQua = new THREE.Group();
+  khung.add(ketQua);
+  nhan(ketQua, '10√5 ≈ 22,4', V(-h + 0.6, y1 - 0.32, h), V(0, 0, 0.1), { mau: '#ffe14d', co: 0.26 });
+  nhan(ketQua, '20', V(h, y0, h), V(0, -0.42, 0.1), { mau: '#bfe9ff', co: 0.22 });
 
   return {
-    ten: 'Hình chóp S.ABCD',
-    moTa: 'Bài toán: đáy ABCD là hình vuông cạnh a, SA ⊥ (ABCD), SA = a√2. Tính góc giữa SC và mặt đáy. Tách ra: trải 4 mặt bên thành hình khai triển.',
+    ten: 'Dây quấn hình lập phương',
+    moTa: "Bài toán: hình lập phương ABCD.A'B'C'D' cạnh 10. Sợi dây áp sát các mặt nối A với C'. Dây ngắn nhất dài bao nhiêu? Tách ra: trải mặt BCC'B' ra phẳng.",
     group,
     parts: [],
     capNhat(t, e) {
-      for (const m of matBen) {
-        const Se = m.chan.clone().add(m.u.clone().applyAxisAngle(m.truc, m.goc * e));
-        const pos = m.geo.attributes.position;
-        pos.setXYZ(0, m.P.x, m.P.y, m.P.z);
-        pos.setXYZ(1, m.Q.x, m.Q.y, m.Q.z);
-        pos.setXYZ(2, Se.x, Se.y, Se.z);
-        pos.needsUpdate = true;
-        m.geo.computeVertexNormals();
-        m.geo.computeBoundingSphere();
-        datThanh(m.c1, m.P, Se);
-        datThanh(m.c2, m.Q, Se);
-        m.nhanS.position.copy(Se).add(V(0, 0.18, 0));
-      }
-      datDoMo(phanTich, 1 - kep(e * 2.5, 0, 1));
-      // Thu nhỏ, nâng lên và nghiêng hình khai triển cho dễ nhìn
-      trong.scale.setScalar(1 - 0.5 * e);
-      trong.rotation.x = 0.55 * e;
-      trong.position.set(0.25 - 0.4 * e, 0.6 * e, -0.25 + 0.4 * e);
+      ben.rotation.y = (-Math.PI / 2) * e;
+      datDoMo(phu, 1 - 0.75 * kep(e * 1.5, 0, 1));
+      datDoMo(doan, 1 - kep(e * 2.5, 0, 1));
+      datDoMo(ketQua, kep((e - 0.75) * 4, 0, 1));
+      trong.rotation.y = -0.65 * (1 - e);
+      khung.position.x = (-a / 2) * e;
+      trong.scale.setScalar(1 - 0.12 * e);
     },
     chuThich(e) {
-      if (e > 0.5) return 'Hình khai triển: cả 4 mặt bên đều là tam giác vuông (SAB, SAD vuông tại A; SBC vuông tại B; SCD vuông tại D).';
-      return 'Lời giải: SA ⊥ (ABCD) nên AC là hình chiếu của SC ⇒ φ = góc SCA. AC = a√2 ⇒ tan φ = SA / AC = 1 ⇒ φ = 45°.';
+      if (e > 0.5) return "Trải phẳng: hai mặt thành hình chữ nhật 20 × 10, dây thành đường thẳng AC' = √(20² + 10²) = 10√5 ≈ 22,4. Dây cắt BB' tại trung điểm M.";
+      return "Đường đỏ A → C → C' dài 10√2 + 10 ≈ 24,1. Dây vàng qua M (trung điểm BB') ngắn hơn. Vì sao? Tách ra để trải phẳng.";
     },
   };
 }
 
-// ---------- 6. Quả tim đang đập (Sinh học) ----------
+// ---------- 7. Quả tim đang đập (Sinh học) ----------
 // Bóc dần từng lớp từ ngoài vào: màng ngoài tim → mạch vành → cơ tim → mạch máu lớn → còn 4 buồng tim, van và dòng máu.
 function traiTim() {
   const group = new THREE.Group();
@@ -771,7 +749,7 @@ function traiTim() {
   };
 }
 
-// ---------- 7. Máy phát điện xoay chiều (Vật lí 12) ----------
+// ---------- 6. Máy phát điện xoay chiều (Vật lí 12) ----------
 // Khung dây quay đều trong từ trường đều B: Φ = BS·cos(ωt), e = ωBS·sin(ωt).
 function mayPhatDien() {
   const group = new THREE.Group();
@@ -1017,5 +995,5 @@ function mayPhatDien() {
 }
 
 export function taoDanhSachVatThe() {
-  return [heMatTroi(), dna(), nuiLua(), nguyenTu(), hinhChop(), traiTim(), mayPhatDien()];
+  return [heMatTroi(), dna(), nuiLua(), nguyenTu(), hinhLapPhuong(), mayPhatDien(), traiTim()];
 }

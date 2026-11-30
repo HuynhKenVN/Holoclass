@@ -29,9 +29,9 @@ Mẹo: ngồi cách webcam khoảng 50–80 cm, đủ sáng, tay nằm gọn tro
 
 ## Các vật thể
 1. Hệ Mặt Trời · 2. DNA · 3. Núi lửa · 4. Nguyên tử Carbon
-5. Hình chóp S.ABCD (Toán 12): góc giữa SC và đáy = 45°, tách ra = hình khai triển
-6. Quả tim đang đập: bật/tắt lớp bất kỳ (1 màng ngoài tim, 2 mạch vành, 3 cơ tim, 4 mạch máu lớn), lõi 4 buồng tim, van, dòng máu xanh/đỏ
-7. Máy phát điện xoay chiều (Vật lí 12): khung dây, đường sức B, vectơ n, I, F, đồ thị Φ và e
+5. Dây quấn hình lập phương (Toán 12): lập phương cạnh 10, dây áp sát mặt nối A với C', tách ra = trải mặt BCC'B' phẳng, dây thành đường thẳng 10√5 ≈ 22,4
+6. Máy phát điện xoay chiều (Vật lí 12): khung dây, đường sức B, vectơ n, I, F, đồ thị Φ và e
+7. Quả tim đang đập: bật/tắt lớp bất kỳ (1 màng ngoài tim, 2 mạch vành, 3 cơ tim, 4 mạch máu lớn), lõi 4 buồng tim, van, dòng máu xanh/đỏ
 - `M` lật gương trái–phải · `N` xoay 180°
 - `H` hoặc nút **Ẩn giao diện** (giữa mép trên) ẩn hết chữ, chỉ còn nền đen + vật thể; chạm lại chỗ đó để hiện · `F` toàn màn hình
 
