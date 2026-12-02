@@ -997,6 +997,34 @@ function mayPhatDien() {
   };
 }
 
+// ---------- 8. Linh vật (ảnh động 2D) ----------
+// Sprite sheet linh-vat.png: 26 khung, lưới 6 × 5, nền trong suốt. Nhân vật tự xoay một vòng.
+function linhVat() {
+  const group = new THREE.Group();
+  const COT = 6, HANG = 5, SO = 26, FPS = 10;
+  const tex = new THREE.TextureLoader().load('linh-vat.png');
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.repeat.set(1 / COT, 1 / HANG);
+  const cao = 2.5;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(cao * 320 / 344, cao),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  group.add(mesh);
+  return {
+    ten: 'Linh vật',
+    moTa: 'Nhân vật hoạt hình tự xoay một vòng, lơ lửng trong hộp. Tách ra: phóng to.',
+    group,
+    parts: [],
+    capNhat(t, e) {
+      const k = Math.floor(t * FPS) % SO;
+      tex.offset.set((k % COT) / COT, 1 - (Math.floor(k / COT) + 1) / HANG);
+      mesh.position.y = Math.sin(t * 2) * 0.06;
+      mesh.scale.setScalar(1 + 0.4 * e);
+    },
+  };
+}
+
 export function taoDanhSachVatThe() {
-  return [heMatTroi(), dna(), nuiLua(), nguyenTu(), hinhLapPhuong(), mayPhatDien(), traiTim()];
+  return [heMatTroi(), dna(), nuiLua(), nguyenTu(), hinhLapPhuong(), mayPhatDien(), traiTim(), linhVat()];
 }
