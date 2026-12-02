@@ -78,11 +78,14 @@ function taoMuiTen(mau, r = 0.03) {
 
 // Nhãn chữ luôn quay về phía người xem.
 // Ở góc nhìn lật gương, chữ cũng phải lật để sau khi phản chiếu qua tấm nhựa đọc được bình thường.
+// Sprite luôn dựng thẳng theo màn hình, không xoay theo camera, nên khi xoay 180° phải tự xoay chữ.
 const DS_TEXTURE_CHU = [];
-export function latNhan(lat) {
+export function latNhan(lat, xoay = false) {
   for (const tex of DS_TEXTURE_CHU) {
+    tex.center.set(0.5, 0.5);
+    tex.offset.set(0, 0);
     tex.repeat.x = lat ? -1 : 1;
-    tex.offset.x = lat ? 1 : 0;
+    tex.rotation = xoay ? Math.PI : 0;
   }
 }
 function taoNhan(chu, { mau = '#ffffff', co = 0.28 } = {}) {

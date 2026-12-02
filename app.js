@@ -300,7 +300,7 @@ function ve() {
   if (S.xoay180) camera.rotateZ(Math.PI);
   // Tấm hắt phản chiếu làm ảnh bị ngược trái–phải → M lật lại
   guong.scale.set(S.latMotGoc ? -1 : 1, 1, 1);
-  latNhan(S.latMotGoc);
+  latNhan(S.latMotGoc, S.xoay180);
   renderer.render(scene, camera);
 }
 
