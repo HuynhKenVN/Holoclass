@@ -51,68 +51,21 @@ function taoThe(tv) {
 const danhSach = document.getElementById('danh-sach');
 THANH_VIEN.forEach((tv) => danhSach.append(taoThe(tv)));
 
-// ------------------------------------------------------------ biên bản họp
-const taoDs = (mang) => {
-  const ul = document.createElement('ul');
-  mang.forEach((x) => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
-  return ul;
-};
-const taoMuc = (tieuDe, noiDung) => {
-  const div = document.createElement('div');
-  const h = document.createElement('h4');
-  h.textContent = tieuDe;
-  div.append(h, noiDung);
-  return div;
-};
-const dsBienBan = document.getElementById('ds-bien-ban');
-BIEN_BAN.forEach((bb, so) => {
-  const ngayNgan = bb.ngay.slice(0, 5);
-  const muc = document.createElement('details');
-  muc.className = 'buoi';
-  const tom = document.createElement('summary');
-  tom.innerHTML = `<span class="stt">${String(so + 1).padStart(2, '0')}</span>` +
-    `<span class="ngay">${bb.ngay}</span><span class="ten-buoi"></span><span class="mo" aria-hidden="true"></span>`;
-  tom.querySelector('.ten-buoi').textContent = bb.ten;
-
-  const than = document.createElement('div');
-  than.className = 'than';
-  const cot = document.createElement('div');
-  cot.className = 'hai-cot';
-  cot.append(taoMuc('Mục tiêu', taoDs(bb.mucTieu)), taoMuc('Kết quả', taoDs(bb.ketQua)));
-  than.append(cot);
-  if (bb.danhGia) {
-    const p = document.createElement('p');
-    p.className = 'danh-gia';
-    const b = document.createElement('b');
-    b.textContent = 'Đánh giá việc cũ: ';
-    p.append(b, bb.danhGia);
-    than.append(p);
-  }
-  // bảng phân công lấy từ dữ liệu từng thành viên
-  const bang = document.createElement('table');
-  bang.innerHTML = '<thead><tr><th>Người phụ trách</th><th>Việc được giao</th><th>Hạn</th></tr></thead>';
-  const tb = document.createElement('tbody');
-  THANH_VIEN.forEach((tv) => {
-    const g = tv.giao.find((x) => x.ngay === ngayNgan);
-    if (!g) return;
-    const tr = document.createElement('tr');
-    const a = document.createElement('a');
-    a.href = 'thanh-vien.html?id=' + tv.id;
-    a.textContent = tv.hoTen;
-    const c1 = document.createElement('td'); c1.append(a);
-    const c2 = document.createElement('td'); c2.textContent = g.viec;
-    const c3 = document.createElement('td'); c3.textContent = g.han;
-    tr.append(c1, c2, c3);
-    tb.append(tr);
-  });
-  bang.append(tb);
-  const khungBang = document.createElement('div');
-  khungBang.className = 'khung-bang';
-  khungBang.append(bang);
-  than.append(taoMuc('Bảng phân công', khungBang));
-
-  muc.append(tom, than);
-  dsBienBan.append(muc);
+// ------------------------------------------------------------ kho tài liệu (mở file PDF)
+const kho = document.getElementById('kho');
+TAI_LIEU.forEach((tl) => {
+  const a = document.createElement('a');
+  a.className = 'tep' + (tl.loai === 'Hợp đồng' ? ' noi-bat' : '');
+  a.href = tl.file;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.innerHTML = '<span class="bieu-tuong" aria-hidden="true">PDF</span>' +
+    '<span class="tep-chu"><span class="loai"></span><b></b><span class="ngay"></span></span>' +
+    '<span class="mo-tep">Mở ↗</span>';
+  a.querySelector('.loai').textContent = tl.loai;
+  a.querySelector('b').textContent = tl.ten;
+  a.querySelector('.ngay').textContent = tl.ngay ? 'Họp ngày ' + tl.ngay : 'Ký khi lập nhóm';
+  kho.append(a);
 });
 
 // ------------------------------------------------------------ chuyển động
@@ -123,7 +76,7 @@ const nhom = [
   '.mo-dau-chu > *', '.mo-dau-anh',
   '.khoi > .nhan', '.khoi > h2', '.khoi > .dan',
   '.y-chinh > article', '.cau-tao > *', '.khung-video', '.the-nhom > .the', '.anh-ca-nhom', '.chu-thich',
-  '.thong-tin > *', '.hoat-dong > article', '.quy-tac > article', '.tieu-de-phu', '.giao-tiep > li', '.thuong-phat > article', '.bien-ban > .buoi',
+  '.thong-tin > *', '.hoat-dong > article', '.quy-tac > article', '.tieu-de-phu', '.giao-tiep > li', '.thuong-phat > article', '.kho > .tep',
 ];
 nhom.forEach((chon) => {
   document.querySelectorAll(chon).forEach((el, i, ds) => {

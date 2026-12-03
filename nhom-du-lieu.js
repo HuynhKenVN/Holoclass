@@ -1,14 +1,21 @@
 // Dữ liệu chung cho gioi-thieu.html và thanh-vien.html.
 // Lấy từ hợp đồng thành lập nhóm và các biên bản họp (HCMUS_BBHN_01–05).
-// Không đưa email, số điện thoại lên web.
+// Không đưa số điện thoại lên web. Email nhóm và email trường của cả 5 người được công khai (bạn đồng ý 03/12/2026).
 
-const NHOM = {ma: '03', ten: 'APEX', khau: 'Không có đỉnh cao nào là giới hạn.'};
+const NHOM = {ma: '03', ten: 'APEX', khau: 'Không có đỉnh cao nào là giới hạn.', email: 'hcmusapex@gmail.com'};
 
 // giao: việc được giao ở từng buổi họp; ketQua lấy từ phần "đánh giá" của buổi họp sau.
 // ketQua để trống nghĩa là biên bản sau không đánh giá riêng việc đó (hoặc chưa tới hạn).
 const THANH_VIEN = [
   {id: 'tuan-anh', ten: 'Tuấn Anh', hoTen: 'Huỳnh Tuấn Anh', mssv: '26127018', vaiTro: 'Nhóm trưởng · Báo cáo',
     anh: 'anh/thanh-vien/tuan-anh.jpg',
+    namSinh: 2008, email: 'htanh2626@clc.fitus.edu.vn',
+    kyNang: ['Lên ý tưởng', 'Viết kịch bản', 'Three.js', 'Vẽ bản vẽ kỹ thuật', 'Viết biên bản, báo cáo', 'Quản lý tiến độ'],
+    sanPham: [
+      {ten: 'Hệ Mặt Trời', mo: 'Mô hình 3D trên web demo', link: 'index.html?bai=1'},
+      {ten: 'DNA xoắn kép', mo: 'Tách được hai mạch', link: 'index.html?bai=2'},
+      {ten: 'Hướng dẫn lắp ráp', mo: 'Bản vẽ hộp, 10 bước có hình', link: 'lap-rap.html'},
+    ],
     viec: ['Lên ý tưởng và kịch bản', 'Bản vẽ, hướng dẫn lắp ráp hộp', 'Biên bản họp, cuốn báo cáo'],
     dongGop: 'Ý tưởng, kịch bản, mô hình DNA và hệ Mặt Trời, bản vẽ và hướng dẫn lắp ráp, biên bản họp.',
     giao: [
@@ -25,6 +32,13 @@ const THANH_VIEN = [
     ]},
   {id: 'quynh-anh', ten: 'Quỳnh Anh', hoTen: 'Trần Ngọc Quỳnh Anh', mssv: '26127029', vaiTro: 'Thiết kế · Poster',
     anh: 'anh/thanh-vien/quynh-anh.jpg',
+    namSinh: 2008, email: 'tnqanh2616@clc.fitus.edu.vn',
+    kyNang: ['Sơ đồ tư duy', 'Thiết kế poster', 'Three.js', 'Viết kịch bản video', 'Vẽ storyboard', 'Làm slide'],
+    sanPham: [
+      {ten: 'Núi lửa cắt lớp', mo: 'Mô hình 3D trên web demo', link: 'index.html?bai=3'},
+      {ten: 'Nguyên tử Carbon', mo: 'Mô hình 3D trên web demo', link: 'index.html?bai=4'},
+      {ten: 'Poster sản phẩm', mo: '“Đưa bài học ra khỏi trang sách”', link: 'poster-holoclass-san-pham.png'},
+    ],
     viec: ['Sơ đồ tư duy', 'Poster sản phẩm', 'Kịch bản video, storyboard, slide'],
     dongGop: 'Sơ đồ tư duy, mô hình núi lửa và nguyên tử, poster, kịch bản video và storyboard.',
     giao: [
@@ -41,6 +55,13 @@ const THANH_VIEN = [
     ]},
   {id: 'hung', ten: 'Hùng', hoTen: 'Nguyễn Việt Hùng', mssv: '26127143', vaiTro: 'Prototype · Cử chỉ tay',
     anh: 'anh/thanh-vien/hung.jpg',
+    namSinh: 2008, email: 'nvhung2625@clc.fitus.edu.vn',
+    kyNang: ['MediaPipe', 'Nhận diện cử chỉ tay', 'Hình học không gian', 'Tính kích thước', 'Cắt, dán mica', 'Quay phim'],
+    sanPham: [
+      {ten: 'Hộp mica và tấm hắt 45°', mo: 'Phần chính của prototype', link: 'anh/prototype-lap-phuong.jpg'},
+      {ten: 'Demo 21 điểm khớp tay', mo: 'Nền móng cho điều khiển bằng cử chỉ', link: ''},
+      {ten: 'Vlog trong video', mo: 'Quay bằng prototype thật', link: 'gioi-thieu.html#video'},
+    ],
     viec: ['Nhận cử chỉ tay bằng MediaPipe', 'Cắt mica, lắp hộp và tấm hắt 45°', 'Quay vlog'],
     dongGop: 'MediaPipe, hình chóp và khai triển, tính kích thước, cắt và lắp hộp mica.',
     giao: [
@@ -57,6 +78,13 @@ const THANH_VIEN = [
     ]},
   {id: 'tan-khang', ten: 'Tấn Khang', hoTen: 'Huỳnh Nguyễn Tấn Khang', mssv: '26127196', vaiTro: 'Lập trình · Web',
     anh: 'anh/thanh-vien/tan-khang.jpg',
+    namSinh: 2008, email: 'hntkhang2618@clc.fitus.edu.vn',
+    kyNang: ['JavaScript', 'Three.js', 'MediaPipe', 'WebRTC', 'GitHub Pages', 'HTML, CSS'],
+    sanPham: [
+      {ten: 'Web demo HoloClass', mo: 'Đủ bài học, điều khiển bằng cử chỉ', link: 'index.html'},
+      {ten: 'Trang điều khiển', mo: 'Điện thoại gửi cử chỉ sang iPad', link: 'dieu-khien.html'},
+      {ten: 'Web nhóm', mo: 'Trang bạn đang xem', link: 'gioi-thieu.html'},
+    ],
     viec: ['Web demo HoloClass (Three.js)', 'Trang điều khiển trên điện thoại', 'Web nhóm'],
     dongGop: 'Three.js, web demo, trang điều khiển điện thoại, đưa web lên GitHub Pages.',
     giao: [
@@ -73,6 +101,13 @@ const THANH_VIEN = [
     ]},
   {id: 'thanh', ten: 'Thành', hoTen: 'Đỗ Liên Thành', mssv: '26127424', vaiTro: 'Mô hình 3D · Vật liệu',
     anh: 'anh/thanh-vien/thanh.jpg',
+    namSinh: 2006, email: 'dlthanh2622@clc.fitus.edu.vn',
+    kyNang: ['Chọn nội dung bài học', 'Three.js', 'Cử chỉ tay', 'Mua sắm vật liệu', 'Làm đế fomex', 'Dựng video, lồng tiếng'],
+    sanPham: [
+      {ten: 'Quả tim đang đập', mo: 'Bóc được 4 lớp bằng cử chỉ', link: 'index.html?bai=7'},
+      {ten: 'Máy phát điện xoay chiều', mo: 'Mô hình 3D có chuyển động', link: 'index.html?bai=6'},
+      {ten: 'Đế máy và khay điện thoại', mo: 'Fomex đen, có rãnh luồn dây', link: 'anh/prototype-cu-chi.jpg'},
+    ],
     viec: ['Chọn 7 bài học, dựng quả tim và máy phát điện', 'Mua vật liệu, làm đế máy', 'Dựng video'],
     dongGop: 'Chọn bài học, quả tim và máy phát điện, cử chỉ mới, mua vật liệu, làm đế.',
     giao: [
@@ -89,25 +124,12 @@ const THANH_VIEN = [
     ]},
 ];
 
-// Các buổi họp có biên bản, xếp theo ngày. 25/10 không có biên bản riêng nên chỉ hiện trong trang từng thành viên.
-const BIEN_BAN = [
-  {ngay: '18/10/2026', ten: 'Chốt ý tưởng và chia việc',
-    mucTieu: ['Thống nhất ý tưởng, nội dung, kịch bản và chủ đề dự án.', 'Phân chia nhiệm vụ cụ thể cho từng thành viên.', 'Thống nhất thời gian hoàn thành.'],
-    ketQua: ['Phân công theo năng lực từng thành viên.', 'Thống nhất kịch bản và ý tưởng thực hiện.', 'Người phụ trách và thời hạn ghi rõ trong bảng phân công.', 'Trao đổi thường xuyên để xử lý khó khăn kịp thời.', 'Thống nhất kinh phí của nhóm.']},
-  {ngay: '01/11/2026', ten: 'Chốt công nghệ và 7 mô hình',
-    mucTieu: ['Đánh giá việc được giao ngày 25/10.', 'Chốt công nghệ và danh sách mô hình 3D.', 'Phân công làm web demo và dựng mô hình.'],
-    danhGia: 'Giai đoạn nghiên cứu và lên ý tưởng hoàn thành 100%, đúng kế hoạch.',
-    ketQua: ['Dùng Three.js để vẽ 3D, MediaPipe để nhận cử chỉ tay; web chạy trên laptop với webcam.', 'Chốt 7 mô hình: hệ Mặt Trời, DNA, núi lửa, nguyên tử, hình chóp S.ABCD, quả tim nhiều lớp, máy phát điện xoay chiều.', 'Cử chỉ cơ bản: chụm tay để xoay, vẫy để đổi vật thể, kéo hai tay để tách, nắm tay để thu lại.', 'Web demo xong trước 11/11, mô hình xong trước 12/11.']},
-  {ngay: '08/11/2026', ten: 'Chuẩn bị báo cáo tiến độ',
-    mucTieu: ['Đánh giá việc được giao.', 'Tổng kết quyết định về ý tưởng, công nghệ và nội dung.', 'Chuẩn bị báo cáo tiến độ 13/11 và kế hoạch làm prototype.'],
-    danhGia: 'Cả 5 thành viên hoàn thành 100%, đúng hạn.',
-    ketQua: ['Chốt ý tưởng HoloClass: thiết bị hologram cho lớp học, tương tác bằng cử chỉ tay.', 'Prototype dùng hiệu ứng Pepper’s Ghost.', 'Thống nhất 4 giai đoạn: nghiên cứu; phần mềm và nội dung; làm prototype; báo cáo và thuyết trình.', 'Bổ sung zoom bằng hai tay và giơ 1–4 ngón để bật, tắt từng lớp quả tim.']},
-  {ngay: '22/11/2026', ten: 'Chuẩn bị làm prototype',
-    mucTieu: ['Đánh giá việc được giao và rút kinh nghiệm sau báo cáo tiến độ.', 'Chọn kiểu hộp, vật liệu, dụng cụ, bản vẽ kích thước.', 'Phân công làm prototype, kết nối camera, kịch bản video.'],
-    danhGia: 'Giai đoạn phần mềm và nội dung đúng kế hoạch. Bảng Gantt được góp ý còn chung chung, nhóm đã tách thành các việc nhỏ (WBS 3 cấp).',
-    ketQua: ['Chọn hộp Pepper’s Ghost một mặt nhìn: tấm hắt nghiêng 45°, iPad úp trên nắp. Hình to, rõ và dễ làm hơn kim tự tháp 4 mặt.', 'Điện thoại trong đế nhận cử chỉ, gửi lệnh sang iPad qua Wi-Fi; web đưa lên GitHub Pages.', 'Vật liệu: mica trong 2 mm, fomex đen 5 mm, keo 502, keo acrylic.', 'Hộp 262 × 186 × 180 mm, đế cao 100 mm, tổng cao khoảng 291 mm.', 'Web chuyển sang 1 góc nhìn; bắt đầu viết kịch bản video.']},
-  {ngay: '29/11/2026', ten: 'Chốt sản phẩm và báo cáo',
-    mucTieu: ['Đánh giá việc được giao ngày 22/11.', 'Chốt sản phẩm, chạy thử, thống nhất cách kiểm thử.', 'Thống nhất bố cục báo cáo; đánh giá thành viên.'],
-    danhGia: 'Giai đoạn làm prototype cơ bản đúng kế hoạch. Còn thử camera thật trên điện thoại, đưa vào phần kiểm thử.',
-    ketQua: ['Chốt sản phẩm: hộp prototype, web HoloClass 7 bài học, poster, video, slide, báo cáo và web nhóm.', 'Chạy thử: web đổi sang nền đen hẳn, bỏ chấm sáng, thêm nút ẩn giao diện.', 'Kiểm thử: kết nối điện thoại với iPad, 6 cử chỉ, tầm xa nhận tay, độ rõ trong phòng sáng và tối.', 'Video chuyển sang kịch bản 02, có phần giới thiệu prototype và vlog quay bằng prototype thật.', 'Đánh giá thành viên: cả 5 người dự đủ các buổi họp, hoàn thành tốt việc được giao.']},
+// Kho tài liệu: bản PDF đã che số điện thoại (tạo từ bản gốc, bản gốc không đưa lên mạng)
+const TAI_LIEU = [
+  {loai: 'Hợp đồng', ten: 'Hợp đồng thành lập nhóm', ngay: '', file: 'tai-lieu/hop-dong-thanh-lap-nhom.pdf', trang: ''},
+  {loai: 'Biên bản 01', ten: 'Chốt ý tưởng và chia việc', ngay: '18/10/2026', file: 'tai-lieu/bien-ban-hop-01-18-10-2026.pdf'},
+  {loai: 'Biên bản 02', ten: 'Chốt công nghệ và 7 mô hình', ngay: '01/11/2026', file: 'tai-lieu/bien-ban-hop-02-01-11-2026.pdf'},
+  {loai: 'Biên bản 03', ten: 'Chuẩn bị báo cáo tiến độ', ngay: '08/11/2026', file: 'tai-lieu/bien-ban-hop-03-08-11-2026.pdf'},
+  {loai: 'Biên bản 04', ten: 'Chuẩn bị làm prototype', ngay: '22/11/2026', file: 'tai-lieu/bien-ban-hop-04-22-11-2026.pdf'},
+  {loai: 'Biên bản 05', ten: 'Chốt sản phẩm và báo cáo', ngay: '29/11/2026', file: 'tai-lieu/bien-ban-hop-05-29-11-2026.pdf'},
 ];

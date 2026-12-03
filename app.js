@@ -359,6 +359,9 @@ function vongLap() {
   ve();
 }
 
+// index.html?bai=N → mở thẳng bài thứ N (dùng cho link từ trang thành viên)
+const baiDau = Number(new URLSearchParams(location.search).get('bai'));
+if (baiDau >= 1 && baiDau <= dsVat.length) S.chiSo = baiDau - 1;
 capNhatThongTin();
 vongLap();
 // index.html?dt → dùng camera điện thoại ngay, không bật camera của máy này
