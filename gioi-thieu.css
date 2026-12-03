@@ -481,3 +481,36 @@ a.sp:focus-visible { outline: 2px solid var(--xanh); outline-offset: 3px; }
   .san-pham { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ky-nang li, .sp { transition: none; } .ky-nang li:hover, a.sp:hover { transform: none; } }
+
+/* hoạt động: thẻ ngang và thẻ xây cầu có ảnh, video */
+.hoat-dong .ngang, .hoat-dong .cau { grid-column: 1 / -1; }
+.hoat-dong .ngang { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+.hoat-dong .ngang figure { aspect-ratio: 4 / 3; height: 100%; }
+.hoat-dong .ngang > div { padding: 28px clamp(24px, 4vw, 48px); }
+.bo-anh { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.bo-anh figure { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.bo-anh img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--em); }
+.bo-anh figure:hover img { transform: scale(1.05); }
+.bo-anh figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px;
+  background: linear-gradient(transparent, rgba(5, 10, 20, .85)); font-family: Mono, monospace; font-size: 12px; color: var(--chu);
+}
+.hoat-dong article.cau:hover figure img { transform: none; }
+.hoat-dong article.cau .bo-anh figure:hover img { transform: scale(1.05); }
+.cau-duoi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 36px); align-items: start; padding: 24px; }
+.cau-duoi p + p { margin-top: 10px; }
+.video-cau video { width: 100%; border-radius: 10px; border: 1px solid var(--vien); background: #000; aspect-ratio: 640 / 368; }
+.video-cau figcaption { font-family: Mono, monospace; font-size: 12px; color: var(--nhat); margin-top: 8px; }
+@media (max-width: 900px) {
+  .hoat-dong .ngang, .cau-duoi { grid-template-columns: 1fr; }
+  .cau-duoi { padding: 20px; }
+}
+@media (max-width: 560px) {
+  .bo-anh { grid-template-columns: 1fr 1fr; }
+  .bo-anh figure:last-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .bo-anh img { transition: none; } }
+.hoat-dong .cau > .bo-anh { padding: 0; }
+.hoat-dong .cau > .cau-duoi { padding: 24px; }
+.hoat-dong .video-cau { aspect-ratio: auto; overflow: visible; }
+@media (max-width: 900px) { .hoat-dong .cau > .cau-duoi { padding: 20px; } }

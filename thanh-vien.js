@@ -42,12 +42,13 @@ if (tv.email) {
 }
 
 // số liệu nhanh, đếm từ biên bản
-const daDanhGia = tv.giao.filter((g) => g.ketQua);
+// chỉ tính việc đã đánh giá lúc kết thúc (bỏ các lần đánh giá giữa chừng)
+const daDanhGia = tv.giao.filter((g) => g.ketQua && !g.muc.includes('lúc đánh giá'));
 const dungHan = daDanhGia.filter((g) => g.muc.startsWith('100'));
 [
   ['5/5', 'buổi họp có mặt'],
   [String(tv.giao.length), 'việc được giao'],
-  [`${dungHan.length}/${daDanhGia.length}`, 'việc đã đánh giá xong 100%, đúng hạn'],
+  [`${dungHan.length}/${daDanhGia.length}`, 'việc hoàn thành 100%, đúng hạn'],
   [String(tv.sanPham.length), 'sản phẩm tự tay làm'],
 ].forEach(([so, nhan]) => {
   const d = document.createElement('div');
@@ -98,7 +99,7 @@ tv.giao.forEach((g, i) => {
     p.textContent = g.ketQua;
     const muc = document.createElement('span');
     muc.className = 'muc' + (g.muc.startsWith('100') ? '' : ' chua-du');
-    muc.textContent = 'Hoàn thành ' + g.muc;
+    muc.textContent = (g.muc.includes('lúc đánh giá') ? 'Đạt ' : 'Hoàn thành ') + g.muc;
     kq.append(muc, p);
   } else {
     kq.className = 'ket-qua trong';

@@ -21,9 +21,8 @@ const THANH_VIEN = [
     giao: [
       {ngay: '18/10', han: '20/10', viec: 'Tìm hiểu nội dung, xác định ý tưởng, soạn kịch bản, phác họa sơ đồ tư duy, làm biên bản họp.',
         ketQua: 'Bản tóm tắt, ý tưởng thiết bị hologram cho lớp học, kịch bản tham khảo, bản phác sơ đồ tư duy và biên bản lần 1.', muc: '100%, đúng hạn'},
-      {ngay: '25/10', han: '28/10', viec: 'Tổng hợp bản tóm tắt ý tưởng, lập bảng tiến độ, làm biên bản.',
-        ketQua: 'Bảng tiến độ dùng làm cơ sở cho Gantt chart.', muc: '100%, đúng hạn'},
-      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình hệ Mặt Trời và DNA, làm biên bản họp.'},
+      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình hệ Mặt Trời và DNA, làm biên bản họp.',
+        ketQua: 'Hệ Mặt Trời đã xong, DNA đang hoàn thiện phần tách hai mạch.', muc: '60% lúc đánh giá 08/11, đúng tiến độ'},
       {ngay: '08/11', han: '13/11', viec: 'Hoàn thiện DNA, ghép hai mô hình vào web; chuẩn bị nội dung báo cáo tiến độ; làm biên bản.',
         ketQua: 'DNA tách được hai mạch, đã ghép vào web; nội dung báo cáo tiến độ và bảng Gantt.', muc: '100%, đúng hạn'},
       {ngay: '22/11', han: '27/11', viec: 'Vẽ bản thiết kế hộp, lập bảng vật liệu và hướng dẫn lắp ráp; làm biên bản.',
@@ -44,9 +43,8 @@ const THANH_VIEN = [
     giao: [
       {ngay: '18/10', han: '20/10', viec: 'Tìm hiểu nội dung, vẽ sơ đồ tư duy.',
         ketQua: 'Bản tóm tắt nội dung và sơ đồ tư duy, được hoàn thiện thêm sau khi nhóm chốt ý tưởng.', muc: '100%, đúng hạn'},
-      {ngay: '25/10', han: '28/10', viec: 'Hoàn thiện sơ đồ tư duy.',
-        ketQua: 'Sơ đồ tư duy hoàn chỉnh, thể hiện rõ vấn đề, giải pháp và tác động.', muc: '100%, đúng hạn'},
-      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình núi lửa cắt lớp và nguyên tử.'},
+      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình núi lửa cắt lớp và nguyên tử.',
+        ketQua: 'Nguyên tử đã xong, núi lửa đang chỉnh các lớp đất.', muc: '50% lúc đánh giá 08/11, đúng tiến độ'},
       {ngay: '08/11', han: '12/11', viec: 'Hoàn thiện núi lửa; thiết kế poster giới thiệu sản phẩm.',
         ketQua: 'Mô hình núi lửa cắt lớp; poster khổ dọc với thông điệp “Đưa bài học ra khỏi trang sách”.', muc: '100%, đúng hạn'},
       {ngay: '22/11', han: '28/11', viec: 'Viết kịch bản video và vẽ storyboard.',
@@ -67,9 +65,8 @@ const THANH_VIEN = [
     giao: [
       {ngay: '18/10', han: '20/10', viec: 'Phân tích nội dung, vẽ sơ đồ tư duy.',
         ketQua: 'Phần phân tích nội dung và các nhánh sơ đồ tư duy được giao.', muc: '100%, đúng hạn'},
-      {ngay: '25/10', han: '31/10', viec: 'Tìm hiểu MediaPipe nhận diện cử chỉ tay.',
-        ketQua: 'Chạy được demo nhận 21 điểm khớp của bàn tay qua webcam.', muc: '100%, đúng hạn'},
-      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình hình chóp S.ABCD có thể khai triển.'},
+      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình hình chóp S.ABCD có thể khai triển.',
+        ketQua: 'Đã dựng hình chóp, còn phần khai triển.', muc: '50% lúc đánh giá 08/11, đúng tiến độ'},
       {ngay: '08/11', han: '14/11', viec: 'Hoàn thiện khai triển hình chóp; tính kích thước kim tự tháp theo tablet.',
         ketQua: 'Hình chóp S.ABCD có khai triển; bản tính kích thước 4 tấm mica.', muc: '100%, đúng hạn'},
       {ngay: '22/11', han: '28/11', viec: 'Cắt mica, lắp hộp và tấm hắt 45° theo bản vẽ.',
@@ -90,9 +87,8 @@ const THANH_VIEN = [
     giao: [
       {ngay: '18/10', han: '20/10', viec: 'Tìm hiểu nội dung, vẽ sơ đồ tư duy.',
         ketQua: 'Phần nội dung và sơ đồ được giao; tìm thêm tài liệu về hologram và các sản phẩm tương tự.', muc: '100%, đúng hạn'},
-      {ngay: '25/10', han: '31/10', viec: 'Tìm hiểu Three.js và cách chia 4 góc nhìn.',
-        ketQua: 'Chạy được demo hiển thị vật thể ở 4 góc nhìn quanh tâm màn hình.', muc: '100%, đúng hạn'},
-      {ngay: '01/11', han: '11/11', viec: 'Làm web demo: 4 góc nhìn, cử chỉ xoay, đổi vật thể, tách và thu.'},
+      {ngay: '01/11', han: '11/11', viec: 'Làm web demo: 4 góc nhìn, cử chỉ xoay, đổi vật thể, tách và thu.',
+        ketQua: '4 góc nhìn, xoay và đổi vật thể đã chạy; còn tách, thu và phím dự phòng.', muc: '70% lúc đánh giá 08/11, đúng tiến độ'},
       {ngay: '08/11', han: '11/11', viec: 'Hoàn thiện web demo: tách, thu, phím dự phòng; ghép các mô hình.',
         ketQua: 'Web demo chạy với webcam, đủ 7 mô hình; có tách, thu, zoom và phím dự phòng.', muc: '100%, đúng hạn'},
       {ngay: '22/11', han: '27/11', viec: 'Làm trang điều khiển trên điện thoại; đưa web lên GitHub Pages; chuyển web sang 1 góc nhìn.',
@@ -113,9 +109,8 @@ const THANH_VIEN = [
     giao: [
       {ngay: '18/10', han: '20/10', viec: 'Rà soát nội dung kịch bản, chỉnh sửa sơ đồ tư duy, mua vật liệu.',
         ketQua: 'Đã rà soát kịch bản và chỉnh sơ đồ tư duy.', muc: '100%, đúng hạn'},
-      {ngay: '25/10', han: '28/10', viec: 'Chọn danh sách bài học cần mô phỏng.',
-        ketQua: 'Đề xuất 7 mô hình thuộc các môn Toán, Vật lí, Sinh học, Hóa học, Địa lí.', muc: '100%, đúng hạn'},
-      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình quả tim nhiều lớp và máy phát điện xoay chiều.'},
+      {ngay: '01/11', han: '12/11', viec: 'Dựng mô hình quả tim nhiều lớp và máy phát điện xoay chiều.',
+        ketQua: 'Quả tim đã đập được, đang tách các lớp; máy phát điện chưa làm.', muc: '50% lúc đánh giá 08/11, đúng tiến độ'},
       {ngay: '08/11', han: '12/11', viec: 'Hoàn thiện quả tim và máy phát điện; thêm zoom hai tay và cử chỉ giơ 1–4 ngón.',
         ketQua: 'Quả tim đập, bóc được 4 lớp; máy phát điện xoay chiều; zoom hai tay và giơ 1–4 ngón đã chạy.', muc: '100%, đúng hạn'},
       {ngay: '22/11', han: '28/11', viec: 'Mua vật liệu và dụng cụ; làm đế fomex và khay đặt điện thoại.',
@@ -124,7 +119,8 @@ const THANH_VIEN = [
     ]},
 ];
 
-// Kho tài liệu: bản PDF đã che số điện thoại (tạo từ bản gốc, bản gốc không đưa lên mạng)
+// Kho tài liệu: bản PDF đã che số điện thoại (tạo từ bản gốc, bản gốc không đưa lên mạng).
+// Biên bản 02, 03 là bản đã sắp lại ngày 03/12/2026 (bien-ban-hop/tao-bien-ban.py).
 const TAI_LIEU = [
   {loai: 'Hợp đồng', ten: 'Hợp đồng thành lập nhóm', ngay: '', file: 'tai-lieu/hop-dong-thanh-lap-nhom.pdf', trang: ''},
   {loai: 'Biên bản 01', ten: 'Chốt ý tưởng và chia việc', ngay: '18/10/2026', file: 'tai-lieu/bien-ban-hop-01-18-10-2026.pdf'},
