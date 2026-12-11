@@ -563,3 +563,6 @@ a.sp:focus-visible { outline: 2px solid var(--xanh); outline-offset: 3px; }
 /* thư mục Google Drive của nhóm (11/12/2026), nằm trên lưới file PDF */
 .tep.thu-muc { margin-bottom: 16px; }
 .tep.thu-muc .bieu-tuong { font-size: 10px; letter-spacing: .04em; }
+
+.hoat-dong .mindmap figure a { display: block; height: 100%; cursor: zoom-in; }
+.hoat-dong .mindmap .nho { font-size: .85em; opacity: .7; }
